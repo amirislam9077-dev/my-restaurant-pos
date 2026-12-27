@@ -4,7 +4,7 @@ import { api, auth } from '../../api';
 import PaymentModal from '../../components/PaymentModal';
 import TodaySale from '../../components/TodaySale';
 import { orderCode } from '../../orderTypes';
-import { isNewDesign } from '../../next/design.js';
+import { isNewDesign, canNewDesign, setNewDesign } from '../../next/design.js';
 
 // New design: the Kasirku frame (loaded only when the switch is on)
 const PosFrame = lazy(() => import('../../next/PosFrame.jsx'));
@@ -152,6 +152,7 @@ export default function AdminLayout() {
             )}
           </div>
           <Link to="/admin" className="reports-link">📊<span className="hdr-label"> Reports</span></Link>
+          {canNewDesign() && <button className="link" onClick={() => setNewDesign(true)} title="Switch to the new design">✨<span className="hdr-label"> New design</span></button>}
           <span className="hdr-user">👤<span className="hdr-label"> {auth.user()}</span></span>
           <button className="link" onClick={logout}>Logout</button>
         </nav>
