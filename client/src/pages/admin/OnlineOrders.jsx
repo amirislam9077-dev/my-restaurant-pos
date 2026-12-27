@@ -7,7 +7,8 @@ import { money, newestOrderId, orderCode } from '../../orderTypes';
 const today = () => new Date().toLocaleDateString('en-CA');
 const time = (d) => new Date(d).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true });
 
-export default function OnlineOrders() {
+// Data shared with the new design's page (next/pos/OnlineOrders.jsx)
+export function useOnlineOrders() {
   const { orders, setStatus } = useOutletContext();
   const list = orders.filter(o => o.order_type === 'online');
   const newestId = newestOrderId(list);
@@ -22,6 +23,11 @@ export default function OnlineOrders() {
 
   const doneTotal = (done || []).reduce((a, o) => a + o.total, 0);
   const pendingTotal = list.reduce((a, o) => a + o.total, 0);
+  return { list, newestId, setStatus, done, doneTotal, pendingTotal };
+}
+
+export default function OnlineOrders() {
+  const { list, newestId, setStatus, done, doneTotal, pendingTotal } = useOnlineOrders();
 
   return (
     <>

@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { money } from '../orderTypes';
 
 // Ask how much cash the customer handed over, show the change, then offer print buttons.
-// onConfirm(amount) must save the payment; renderDone(amount) returns the print buttons.
+// onConfirm(amount) must save the payment; done = { label, onClick } is the print button shown after.
 // breakdown: optional [[label, amount], ...] shown above the total (e.g. first order + reorders)
-export default function PaymentModal({ title, subtitle, breakdown, total, onConfirm, onClose, renderDone }) {
+// The logic (usePayment) is shared with the new design's dialog (next/pos/PaymentDialog.jsx).
+export function usePayment(total, onConfirm) {
   const [received, setReceived] = useState('');
   const [paid, setPaid] = useState(null);
   const [error, setError] = useState('');
@@ -28,6 +29,11 @@ export default function PaymentModal({ title, subtitle, breakdown, total, onConf
       setBusy(false);
     }
   };
+  return { received, setReceived, paid, error, busy, amount, change, quickCash, confirm };
+}
+
+export default function PaymentModal({ title, subtitle, breakdown, total, onConfirm, onClose, done }) {
+  const { received, setReceived, paid, error, busy, amount, change, quickCash, confirm } = usePayment(total, onConfirm);
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
@@ -79,7 +85,7 @@ export default function PaymentModal({ title, subtitle, breakdown, total, onConf
             <div className="line"><span>Total</span><b>{money(total)}</b></div>
             <div className="line"><span>Received</span><span>{money(paid)}</span></div>
             <div className="line change-line"><span>Wapas dein</span><b>{money(paid - total)}</b></div>
-            {renderDone?.(paid)}
+            {done && <button className="primary" onClick={done.onClick}>{done.label}</button>}
             <button className="link new-order-link" onClick={onClose}>✓ Done</button>
           </>
         )}

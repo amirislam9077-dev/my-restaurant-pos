@@ -8,6 +8,10 @@ import { isNewDesign, canNewDesign, setNewDesign } from '../../next/design.js';
 
 // New design: the Kasirku frame (loaded only when the switch is on)
 const PosFrame = lazy(() => import('../../next/PosFrame.jsx'));
+const NxPaymentDialog = lazy(() => import('../../next/pos/PaymentDialog.jsx'));
+const NxTodaySale = lazy(() => import('../../next/pos/TodaySale.jsx'));
+// POS pages already in the new design (no .legacy-zone around them); the rest keep their old look
+const MOVED = ['/', '/takeaway', '/phone', '/online-orders'];
 
 // Setup pages, opened from the header's Manage menu
 const MANAGE = [
@@ -66,19 +70,18 @@ export default function AdminLayout() {
 
   const printBill = (path) => { setPayFor(null); navigate(path); };
 
+  const PayBox = isNewDesign() ? NxPaymentDialog : PaymentModal;
   const payModal = payFor && (payFor.kind === 'order' ? (
-    <PaymentModal
+    <PayBox
       title={`Order ${orderCode(payFor.order)}`}
       subtitle={payFor.order.items.map(i => `${i.name} × ${i.qty}`).join(', ')}
       total={payFor.order.total}
       onConfirm={async (amount) => { await api.setStatus(payFor.order.id, 'paid', amount); reload(); }}
       onClose={() => setPayFor(null)}
-      renderDone={() => (
-        <button className="primary" onClick={() => printBill(`/bill/order/${payFor.order.id}?print=bill&auto=1`)}>🧾 Print Customer Bill</button>
-      )}
+      done={{ label: '🧾 Print Customer Bill', onClick: () => printBill(`/bill/order/${payFor.order.id}?print=bill&auto=1`) }}
     />
   ) : (
-    <PaymentModal
+    <PayBox
       title={`Table ${payFor.tableId}`}
       subtitle={`${payFor.list.length} order${payFor.list.length > 1 ? 's' : ''}: ${payFor.list.map(orderCode).join(', ')}`}
       breakdown={payFor.list.map((o, i) => [
@@ -88,9 +91,7 @@ export default function AdminLayout() {
       total={payFor.total}
       onConfirm={async (amount) => { await api.closeTable(payFor.tableId, amount); reload(); }}
       onClose={() => setPayFor(null)}
-      renderDone={() => (
-        <button className="primary" onClick={() => printBill(`/bill/orders/${payFor.list.map(o => o.id).join(',')}?print=bill&auto=1`)}>🧾 Print Table Bill</button>
-      )}
+      done={{ label: '🧾 Print Table Bill', onClick: () => printBill(`/bill/orders/${payFor.list.map(o => o.id).join(',')}?print=bill&auto=1`) }}
     />
   ));
 
@@ -117,13 +118,14 @@ export default function AdminLayout() {
     const counts = Object.fromEntries(['dine_in', 'takeaway', 'phone', 'online'].map(t => [t, { n: count(t), fresh: newCount(t) > 0 }]));
     return (
       <Suspense fallback={null}>
-        <PosFrame counts={counts} onTodaySale={() => setTodayOpen(true)} user={auth.user()} onLogout={logout}>
-          <main className="container">
-            {error && <p className="error no-print">{error}</p>}
+        <PosFrame counts={counts} onTodaySale={() => setTodayOpen(true)} user={auth.user()} onLogout={logout} error={error} legacy={!MOVED.includes(pathname)}>
+          <Suspense fallback={null}>
             <Outlet context={{ tables, orders, reload, setStatus, payTable }} />
             {payModal}
-            {todayOpen && <TodaySale onClose={() => setTodayOpen(false)} />}
-          </main>
+          </Suspense>
+          <Suspense fallback={null}>
+            <NxTodaySale open={todayOpen} onClose={() => setTodayOpen(false)} />
+          </Suspense>
         </PosFrame>
       </Suspense>
     );

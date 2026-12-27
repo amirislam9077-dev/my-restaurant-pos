@@ -4,7 +4,8 @@ import OrderCard from '../../components/OrderCard';
 import OrderComposer from '../../components/OrderComposer';
 import { money, newestOrderId } from '../../orderTypes';
 
-export default function DineIn() {
+// State shared with the new design's page (next/pos/DineIn.jsx)
+export function useDineIn() {
   const { tables, orders, reload, setStatus, payTable } = useOutletContext();
   const [selected, setSelected] = useState(null);
   const [reorderFrom, setReorderFrom] = useState(null);
@@ -38,6 +39,11 @@ export default function DineIn() {
         canClose: list.some(o => o.status === 'accepted' || o.status === 'served'),
       };
     });
+  return { tables, reload, setStatus, payTable, selected, reorderFrom, pickTable, reorder, newestId, shown, groups };
+}
+
+export default function DineIn() {
+  const { tables, reload, setStatus, payTable, selected, reorderFrom, pickTable, reorder, newestId, shown, groups } = useDineIn();
 
   return (
     <>

@@ -1,152 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { api } from '../api';
-import MenuPicker, { CartSummary, cartToItems } from './MenuPicker';
+import MenuPicker, { CartSummary } from './MenuPicker';
 import { orderCode, money } from '../orderTypes';
 import NotifyStatus from './NotifyStatus';
+import useOrderComposer, { CASH_CUSTOMER, NEW_WAITER } from './useOrderComposer';
 
-const EMPTY = { customer_name: '', customer_phone: '', customer_email: '', address: '', note: '' };
-// Walk-in counter customers usually don't give a name
-const CASH_CUSTOMER = 'Cash Customer';
-const emptyForm = (type) => (type === 'takeaway' ? { ...EMPTY, customer_name: CASH_CUSTOMER } : EMPTY);
-const NEW_WAITER = '__new__';
-const isPhone = () => window.matchMedia('(max-width: 640px)').matches;
-
-// Admin-side new order: picture menu + cart + print options.
+// Admin-side new order: picture menu + cart + print options (old design; the logic is in useOrderComposer).
 // type = dine_in (needs tableId, waiter) | takeaway | phone
-// reorderFrom = an earlier order to add more to (new object each click): same table/waiter/customer,
-//   empty cart, old items shown for reference only, so the new order and its print hold only new items
 export default function OrderComposer({ type, tableId, defaultWaiterId, reorderFrom, onSaved }) {
-  const navigate = useNavigate();
-  const [menu, setMenu] = useState([]);
-  const [waiters, setWaiters] = useState([]);
-  const [waiterId, setWaiterId] = useState('');
-  const [addingWaiter, setAddingWaiter] = useState(false);
-  const [newWaiter, setNewWaiter] = useState('');
-  const [cart, setCart] = useState({});
-  const [form, setForm] = useState(() => emptyForm(type));
-  const [msg, setMsg] = useState('');
-  const [reference, setReference] = useState(null);
-  const [saved, setSaved] = useState(null);
-  const [sheetOpen, setSheetOpen] = useState(false);
-  // True while an order is being saved: blocks double clicks that would create duplicate orders
-  const [saving, setSaving] = useState(false);
-  const savingRef = useRef(false); // set synchronously, so even clicks in the same instant are blocked
-  // Counter takeaway: pay on the spot (no pending orders)
-  const [payOpen, setPayOpen] = useState(false);
-  const [received, setReceived] = useState('');
-  const [paidOrder, setPaidOrder] = useState(null);
-  const savedId = saved?.id;
-  const isDineIn = type === 'dine_in';
-  const isCounter = type === 'takeaway';
-
-  useEffect(() => {
-    api.menu().then(setMenu);
-    if (isDineIn) api.waiters().then(setWaiters);
-  }, [isDineIn]);
-
-  // Quick-add a waiter without leaving the order screen; the new one gets selected
-  const addWaiter = async () => {
-    const name = newWaiter.trim();
-    if (!name) return;
-    try {
-      const { id } = await api.addWaiter({ name });
-      setWaiters(await api.waiters());
-      setWaiterId(String(id));
-      setNewWaiter('');
-      setAddingWaiter(false);
-      setMsg('');
-    } catch (e) {
-      setMsg(e.message);
-    }
-  };
-
-  // Fresh cart when switching tab or table; keep the table's current waiter
-  useEffect(() => {
-    setCart({});
-    setForm(emptyForm(type));
-    setMsg('');
-    setReference(null);
-    setSaved(null);
-    setWaiterId(defaultWaiterId ? String(defaultWaiterId) : '');
-  }, [type, tableId]);
-
-  // Reorder: start an add-on order for the same table / customer.
-  // Declared after the reset effect so it wins when the table changes in the same click.
-  useEffect(() => {
-    if (!reorderFrom) return;
-    const o = reorderFrom;
-    setCart({});
-    setReference(o);
-    setForm({
-      ...emptyForm(type),
-      customer_name: o.customer_name || emptyForm(type).customer_name,
-      customer_phone: o.customer_phone || '',
-      customer_email: o.customer_email || '',
-      address: o.address || '',
-    });
-    if (o.waiter_id) setWaiterId(String(o.waiter_id));
-    setMsg('');
-    setSaved(null);
-    document.getElementById('composer')?.scrollIntoView({ behavior: 'smooth' });
-  }, [reorderFrom]);
-
-  const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
-  const printOrder = (id, mode) => navigate(`/bill/order/${id}?print=${mode}&auto=1`);
-  const print = (mode) => printOrder(savedId, mode);
-
-  // Details that must be filled before saving; on phones the details sheet opens to fill them
-  const missingDetails = () => {
-    if (isDineIn && waiters.length && !waiterId) return '⚠️ Pehle waiter select karein';
-    if (type === 'phone' && (!form.customer_name.trim() || !form.customer_phone.trim())) return '⚠️ Customer ka naam aur phone likhein';
-    return '';
-  };
-
-  // andPrint: save, then go straight to the Kitchen + Customer print
-  // payNow: counter takeaway, saved as paid with the cash received
-  const save = async (andPrint = false, payNow = false) => {
-    if (savingRef.current) return;
-    const missing = missingDetails();
-    if (missing) {
-      setMsg(missing);
-      if (isPhone()) setSheetOpen(true);
-      return;
-    }
-    savingRef.current = true;
-    setSaving(true);
-    try {
-      const created = await api.placeOrder({
-        order_type: type,
-        table_id: tableId,
-        waiter_id: isDineIn && waiterId ? Number(waiterId) : undefined,
-        from_admin: true,
-        ...form,
-        customer_name: form.customer_name.trim() || emptyForm(type).customer_name,
-        items: cartToItems(cart),
-        ...(payNow ? { pay_now: true, paid_amount: received === '' ? undefined : Number(received) } : {}),
-      });
-      setCart({});
-      setForm(emptyForm(type));
-      setMsg('');
-      setReference(null);
-      // Remember what this order contained, so the print box can show exactly what will print
-      const lines = menu.filter(m => cart[m.id]).map(m => `${m.name} × ${cart[m.id]}`);
-      setSheetOpen(false);
-      onSaved?.();
-      if (payNow) {
-        setPaidOrder({ ...created, lines, change: (created.paid_amount ?? created.total) - created.total });
-        return;
-      }
-      setSaved({ ...created, lines });
-      if (andPrint) navigate(`/bill/order/${created.id}?print=both&auto=1`);
-    } catch (e) {
-      setSaved(null);
-      setMsg(e.message);
-    } finally {
-      savingRef.current = false;
-      setSaving(false);
-    }
-  };
+  const {
+    menu, waiters, waiterId, setWaiterId, addingWaiter, setAddingWaiter, newWaiter, setNewWaiter, addWaiter,
+    cart, setCart, form, set, msg, setMsg, reference, setReference, saved, setSaved, savedId,
+    sheetOpen, setSheetOpen, saving, payOpen, setPayOpen, received, setReceived, paidOrder,
+    isDineIn, isCounter, printOrder, print, save, itemCount, cartTotal, receivedNum, changeDue, quickCash,
+    openPay, closePay, detailsLabel,
+  } = useOrderComposer({ type, tableId, defaultWaiterId, reorderFrom, onSaved });
 
   const details = (
     <>
@@ -200,26 +66,6 @@ export default function OrderComposer({ type, tableId, defaultWaiterId, reorderF
       <textarea placeholder={type === 'dine_in' ? 'Note (e.g. kam mirch)' : 'Note'} value={form.note} onChange={set('note')} />
     </>
   );
-
-  const itemCount = Object.values(cart).reduce((a, q) => a + q, 0);
-  const cartTotal = menu.reduce((t, m) => t + (cart[m.id] || 0) * m.price, 0);
-  const receivedNum = received === '' ? cartTotal : Number(received);
-  const changeDue = receivedNum - cartTotal;
-  const quickCash = [...new Set([cartTotal, Math.ceil(cartTotal / 100) * 100, 500, 1000, 2000, 5000])]
-    .filter(v => v >= cartTotal).sort((a, b) => a - b).slice(0, 5);
-  const openPay = () => {
-    const missing = missingDetails();
-    if (missing) { setMsg(missing); if (isPhone()) setSheetOpen(true); return; }
-    setReceived('');
-    setMsg('');
-    setSheetOpen(false);
-    setPayOpen(true);
-  };
-  const closePay = () => { setPayOpen(false); setPaidOrder(null); setMsg(''); };
-
-  const detailsLabel = isDineIn
-    ? (waiters.find(w => String(w.id) === waiterId)?.name || 'Waiter')
-    : (form.customer_name.trim() || 'Customer');
 
   return (
     <>

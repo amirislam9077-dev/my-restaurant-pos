@@ -32,7 +32,8 @@ function Heading({ text }) {
 
 // Picture menu: category chips + item tiles. cart = { [menuItemId]: qty }
 // "All" shows every heading as its own section (tag + heading), like the website menu
-export default function MenuPicker({ menu, cart, setCart }) {
+// Search, category and +/- shared with the new design's menu (next/pos/MenuGrid.jsx)
+export function useMenuPicker(menu, setCart) {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
 
@@ -55,6 +56,11 @@ export default function MenuPicker({ menu, cart, setCart }) {
     tag: shown.find(m => m.category === cat)?.category_tag,
     items: shown.filter(m => m.category === cat),
   }));
+  return { search, setSearch, category, setCategory, change, categories, shown, sections };
+}
+
+export default function MenuPicker({ menu, cart, setCart }) {
+  const { search, setSearch, category, setCategory, change, categories, shown, sections } = useMenuPicker(menu, setCart);
 
   const tile = (m) => {
     const qty = cart[m.id] || 0;

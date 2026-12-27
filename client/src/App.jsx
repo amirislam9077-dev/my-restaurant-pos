@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import TablePage from './pages/TablePage';
 import OnlineOrder from './pages/OnlineOrder';
@@ -23,6 +24,12 @@ import Expenses from './pages/reports/Expenses';
 import ProfitLoss from './pages/reports/ProfitLoss';
 import { auth } from './api';
 import { isNewDesign } from './next/design.js';
+
+// New design: the POS order pages in Kasirku's look (loaded only when the switch is on; AdminLayout has the Suspense)
+const NxDineIn = lazy(() => import('./next/pos/DineIn.jsx'));
+const NxCounterOrders = lazy(() => import('./next/pos/CounterOrders.jsx'));
+const NxOnlineOrders = lazy(() => import('./next/pos/OnlineOrders.jsx'));
+const pick = (oldPage, newPage) => (isNewDesign() ? newPage : oldPage);
 
 // New design: a page not moved yet keeps its old look inside .legacy-zone (MIGRATION_PLAN.md §3)
 function Zone({ children }) {
@@ -69,10 +76,10 @@ export default function App() {
         </Zone>
       } />
       <Route path="/" element={<RequireAuth><AdminLayout /></RequireAuth>}>
-        <Route index element={<DineIn />} />
-        <Route path="takeaway" element={<CounterOrders type="takeaway" />} />
-        <Route path="phone" element={<CounterOrders type="phone" />} />
-        <Route path="online-orders" element={<OnlineOrders />} />
+        <Route index element={pick(<DineIn />, <NxDineIn />)} />
+        <Route path="takeaway" element={pick(<CounterOrders type="takeaway" />, <NxCounterOrders type="takeaway" />)} />
+        <Route path="phone" element={pick(<CounterOrders type="phone" />, <NxCounterOrders type="phone" />)} />
+        <Route path="online-orders" element={pick(<OnlineOrders />, <NxOnlineOrders />)} />
         <Route path="menu" element={<MenuManager />} />
         <Route path="waiters" element={<Waiters />} />
         <Route path="qr" element={<QrCodes />} />
