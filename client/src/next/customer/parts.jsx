@@ -46,7 +46,8 @@ export function CustomerHeader({ name, sub, count = 0, onLogo, onCart, children 
 }
 
 // Cart lines: name, price each, − n + and remove (Kasirku's cart dialog rows)
-export function CartLines({ menu, cart, setCart, empty = 'Menu se items add karein' }) {
+// compact: for a narrow box: name + amount on one line, the - qty + buttons under it
+export function CartLines({ menu, cart, setCart, empty = 'Menu se items add karein', compact = false }) {
   const lines = menu.filter((m) => cart[m.id]);
   const change = (id, d) => setCart((c) => {
     const qty = (c[id] || 0) + d;
@@ -59,6 +60,25 @@ export function CartLines({ menu, cart, setCart, empty = 'Menu se items add kare
       <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed py-6 text-center text-sm text-muted-foreground">
         <ShoppingCartIcon className="size-8" />{empty}
       </div>
+    );
+  }
+  if (compact) {
+    return (
+      <ul className="divide-y">
+        {lines.map((m) => (
+          <li key={m.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 py-2">
+            <p className="truncate text-sm font-medium" title={m.name}>{m.name}</p>
+            <span className="text-right text-sm font-semibold tabular-nums">{money(m.price * cart[m.id])}</span>
+            <div className="flex items-center gap-1">
+              <Button variant="outline" size="icon" className="size-6" aria-label={`Kam karein: ${m.name}`} onClick={() => change(m.id, -1)}><MinusIcon /></Button>
+              <span className="w-6 text-center text-sm font-medium tabular-nums">{cart[m.id]}</span>
+              <Button variant="outline" size="icon" className="size-6" aria-label={`Aur add karein: ${m.name}`} onClick={() => change(m.id, 1)}><PlusIcon /></Button>
+              <span className="ml-1 text-xs text-muted-foreground tabular-nums">× {money(m.price)}</span>
+            </div>
+            <Button variant="ghost" size="icon" className="size-6 justify-self-end text-muted-foreground hover:text-destructive" aria-label={`Hatayein: ${m.name}`} onClick={() => change(m.id, -cart[m.id])}><Trash2Icon /></Button>
+          </li>
+        ))}
+      </ul>
     );
   }
   return (

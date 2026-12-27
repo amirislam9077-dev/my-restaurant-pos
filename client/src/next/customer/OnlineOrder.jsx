@@ -21,7 +21,7 @@ import { Notice } from '../manage/MenuManager.jsx';
 import MenuGrid from '../pos/MenuGrid.jsx';
 import { CartLines, CustomerHeader, MobileCartBar, scrollToId } from './parts.jsx';
 
-const ORDER_TYPES = [['Home Delivery', BikeIcon, `Delivery · ${money(DELIVERY_FEE)}`], ['Takeaway', StoreIcon, 'Khud lein · Free']];
+const ORDER_TYPES = [['Home Delivery', BikeIcon, money(DELIVERY_FEE)], ['Takeaway', StoreIcon, 'Free']];
 const PAY_ICONS = { 'Cash on Delivery': WalletIcon, 'Debit / Credit Card': CreditCardIcon, 'JazzCash / Easypaisa': SmartphoneIcon };
 
 // A choice shown as a card with an icon (order type, payment); selected = blue border like the menu cards
@@ -72,7 +72,7 @@ function Hero() {
   };
   return (
     <section id="top" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
-      className="relative mx-auto mt-4 grid max-w-7xl overflow-hidden bg-neutral-900 sm:h-[420px] sm:rounded-xl md:mx-4 xl:mx-auto">
+      className="relative mx-auto mt-4 grid max-w-7xl overflow-hidden bg-neutral-900 sm:h-[420px] sm:w-[calc(100%-2rem)] sm:rounded-xl">
       {SLIDES.map((s, n) => (
         <div key={s.tag} aria-hidden={n !== i}
           className={cn('relative col-start-1 row-start-1 transition-opacity duration-700 sm:absolute sm:inset-0', n === i ? 'opacity-100' : 'pointer-events-none opacity-0')}>
@@ -175,7 +175,8 @@ export default function OnlineOrder() {
 
   return (
     <Site count={pieces}>
-      <div className="pb-24 lg:pb-0">
+      {/* wide screens: room on the right for the Order Summary box fixed in the bottom-right corner */}
+      <div className={cn('pb-24 transition-[padding] duration-300 lg:pb-0', pieces > 0 && 'lg:pr-[316px]')}>
         <Hero />
 
         <section id="menu" className="mx-auto max-w-7xl scroll-mt-16 px-4 py-8">
@@ -186,21 +187,21 @@ export default function OnlineOrder() {
           </div>
 
           {/* the Order Summary comes in on the right only once something is in the cart; until then the menu uses the full width.
-              Wide screens: it stays in place while the menu scrolls and fits the window: header and Place Order stay
-              visible, only the form between them scrolls. */}
-          <div className={cn('grid grid-cols-1 gap-6 lg:items-start', pieces > 0 && 'lg:grid-cols-[minmax(0,1fr)_340px]')}>
+              Wide screens: a 300px box fixed in the bottom-right corner of the window (the page leaves room for it);
+              its title and Place Order stay visible, only the form between them scrolls. Phones: below the menu. */}
+          <div className="grid grid-cols-1 gap-6">
             <MenuGrid menu={menu} cart={cart} setCart={setCart} />
 
             {pieces > 0 && (
-            <Card id="cart" className="scroll-mt-20 gap-0 overflow-hidden py-0 animate-in fade-in slide-in-from-right-4 duration-300 lg:sticky lg:top-20">
-              <form className="flex flex-col lg:max-h-[calc(100svh-6rem)]" onSubmit={placeOrder} noValidate>
+            <Card id="cart" className="scroll-mt-20 gap-0 overflow-hidden py-0 animate-in fade-in slide-in-from-right-4 duration-300 lg:fixed lg:right-3 lg:bottom-3 lg:z-30 lg:w-[300px] lg:shadow-lg">
+              <form className="flex flex-col lg:max-h-[calc(100svh-7.5rem)]" onSubmit={placeOrder} noValidate>
                 <div className="flex items-center justify-between gap-2 border-b px-4 py-3">
                   <h3 className="flex items-center gap-2 font-semibold"><ReceiptTextIcon className="size-4" />Order Summary</h3>
                   <span className="text-xs text-muted-foreground">{lines.length} items · {pieces} pcs</span>
                 </div>
 
                 <div className="flex min-h-0 flex-1 flex-col gap-2.5 px-4 py-3 lg:overflow-y-auto lg:[scrollbar-width:thin]">
-                  <CartLines menu={menu} cart={cart} setCart={setCart} />
+                  <CartLines menu={menu} cart={cart} setCart={setCart} compact />
 
                   <Step n={1}>Order Type</Step>
                   <div className="grid grid-cols-2 gap-2">
