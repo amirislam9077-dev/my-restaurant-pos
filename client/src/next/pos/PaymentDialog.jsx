@@ -1,4 +1,4 @@
-import { CheckCircle2Icon, CircleAlertIcon, PrinterIcon } from 'lucide-react';
+import { CheckCircle2Icon, CircleAlertIcon, PrinterIcon, UserIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -13,10 +13,17 @@ import { noEmoji } from './OrderCard.jsx';
 // The payment box in the new design: Kasirku's Dialog + its checkout summary look.
 // Same props and the same logic (usePayment) as the old components/PaymentModal.jsx:
 // onConfirm(amount) saves the payment; done = { label, onClick } is the print button shown after;
+// customer: the customer's name, shown on both screens (optional)
 // breakdown: optional [[label, amount], ...] (first order + reorders); extra: shown after paying; doneText: the close button's words
-export default function PaymentDialog({ title, subtitle, breakdown, total, onConfirm, onClose, done, extra, doneText = 'Done' }) {
+export default function PaymentDialog({ title, subtitle, breakdown, total, onConfirm, onClose, done, extra, customer, doneText = 'Done' }) {
   const { received, setReceived, paid, error, busy, amount, change, quickCash, confirm } = usePayment(total, onConfirm);
   const many = breakdown?.length > 1;
+  const who = customer && (
+    <p className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm">
+      <UserIcon className="size-4 text-muted-foreground" /><span className="text-muted-foreground">Customer</span>
+      <span className="ml-auto font-medium">{customer}</span>
+    </p>
+  );
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
@@ -27,6 +34,7 @@ export default function PaymentDialog({ title, subtitle, breakdown, total, onCon
               <DialogTitle>Receive payment · {title}</DialogTitle>
               {subtitle && <DialogDescription>{subtitle}</DialogDescription>}
             </DialogHeader>
+            {who}
 
             {many && (
               <div className="space-y-1 rounded-lg border p-3 text-sm">
@@ -91,6 +99,7 @@ export default function PaymentDialog({ title, subtitle, breakdown, total, onCon
               </DialogTitle>
               {subtitle && <DialogDescription>{subtitle}</DialogDescription>}
             </DialogHeader>
+            {who}
             <div className="space-y-2 rounded-lg border p-4 text-sm">
               <div className="flex justify-between"><span className="text-muted-foreground">Total</span><b className="tabular-nums">{money(total)}</b></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Received</span><span className="tabular-nums">{money(paid)}</span></div>

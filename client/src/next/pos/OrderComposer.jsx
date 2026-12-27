@@ -61,7 +61,7 @@ export default function OrderComposer({ type, tableId, defaultWaiterId, reorderF
   });
 
   const startPay = () => {
-    const snap = { total: cartTotal, lines: c.cartLines.join(', ') };
+    const snap = { total: cartTotal, lines: c.cartLines.join(', '), customer: form.customer_name.trim() || CASH_CUSTOMER };
     if (c.openPay()) setPaySnap(snap);
   };
   const endPay = () => { c.closePay(); setPaySnap(null); };
@@ -296,6 +296,7 @@ export default function OrderComposer({ type, tableId, defaultWaiterId, reorderF
         <PaymentDialog
           title={c.paidOrder ? orderCode(c.paidOrder) : 'Takeaway'}
           subtitle={paySnap.lines}
+          customer={paySnap.customer}
           total={paySnap.total}
           onConfirm={payNow}
           onClose={endPay}

@@ -75,6 +75,7 @@ export default function AdminLayout() {
     <PayBox
       title={`Order ${orderCode(payFor.order)}`}
       subtitle={payFor.order.items.map(i => `${i.name} × ${i.qty}`).join(', ')}
+      customer={payFor.order.customer_name || undefined}
       total={payFor.order.total}
       onConfirm={async (amount) => { await api.setStatus(payFor.order.id, 'paid', amount); reload(); }}
       onClose={() => setPayFor(null)}
