@@ -21,34 +21,34 @@ import { Notice } from '../manage/MenuManager.jsx';
 import MenuGrid from '../pos/MenuGrid.jsx';
 import { CartLines, CustomerHeader, MobileCartBar, scrollToId } from './parts.jsx';
 
-const ORDER_TYPES = [['Home Delivery', BikeIcon, `Ghar par delivery · ${money(DELIVERY_FEE)}`], ['Takeaway', StoreIcon, 'Restaurant se khud lein · Free']];
+const ORDER_TYPES = [['Home Delivery', BikeIcon, `Delivery · ${money(DELIVERY_FEE)}`], ['Takeaway', StoreIcon, 'Khud lein · Free']];
 const PAY_ICONS = { 'Cash on Delivery': WalletIcon, 'Debit / Credit Card': CreditCardIcon, 'JazzCash / Easypaisa': SmartphoneIcon };
 
 // A choice shown as a card with an icon (order type, payment); selected = blue border like the menu cards
 function Choice({ active, icon: Icon, title, sub, onClick }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={active}
-      className={cn('flex w-full items-center gap-3 rounded-lg border p-3 text-left transition-colors hover:bg-accent',
+      className={cn('flex w-full items-center gap-2.5 rounded-lg border p-2 text-left transition-colors hover:bg-accent',
         active && 'border-primary bg-primary/[0.06] ring-1 ring-primary hover:bg-primary/[0.06]')}>
-      <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-md bg-muted', active && 'bg-primary text-primary-foreground')}>
+      <span className={cn('flex size-7 shrink-0 items-center justify-center rounded-md bg-muted', active && 'bg-primary text-primary-foreground')}>
         <Icon className="size-4" />
       </span>
       <span className="min-w-0">
-        <span className="block text-sm font-medium">{title}</span>
-        {sub && <span className="block text-xs text-muted-foreground">{sub}</span>}
+        <span className="block text-sm leading-tight font-medium">{title}</span>
+        {sub && <span className="block text-[11px] leading-tight text-muted-foreground">{sub}</span>}
       </span>
     </button>
   );
 }
 
 const Step = ({ n, children }) => (
-  <p className="flex items-center gap-2 pt-2 text-sm font-semibold">
-    <span className="flex size-6 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">{n}</span>{children}
+  <p className="flex items-center gap-2 pt-1 text-sm font-semibold">
+    <span className="flex size-5 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">{n}</span>{children}
   </p>
 );
 
 const Field = ({ id, label, children }) => (
-  <div className="grid gap-1.5"><Label htmlFor={id}>{label}</Label>{children}</div>
+  <div className="grid gap-1"><Label htmlFor={id} className="text-xs">{label}</Label>{children}</div>
 );
 
 // Big picture slider at the top (same slides as the old website), Kasirku card look.
@@ -185,28 +185,25 @@ export default function OnlineOrder() {
             <p className="text-muted-foreground">From crispy chicken to refreshing drinks — there's something for everyone</p>
           </div>
 
-          {/* the Order Summary comes in on the right only once something is in the cart; until then the menu uses the full width */}
-          <div className={cn('grid grid-cols-1 gap-6 lg:items-start', pieces > 0 && 'lg:grid-cols-[minmax(0,1fr)_400px]')}>
+          {/* the Order Summary comes in on the right only once something is in the cart; until then the menu uses the full width.
+              Wide screens: it stays in place while the menu scrolls and fits the window: header and Place Order stay
+              visible, only the form between them scrolls. */}
+          <div className={cn('grid grid-cols-1 gap-6 lg:items-start', pieces > 0 && 'lg:grid-cols-[minmax(0,1fr)_340px]')}>
             <MenuGrid menu={menu} cart={cart} setCart={setCart} />
 
             {pieces > 0 && (
-            <Card id="cart" className="scroll-mt-20 gap-4 animate-in fade-in slide-in-from-right-4 duration-300 lg:sticky lg:top-20 lg:max-h-[calc(100svh-6rem)] lg:overflow-y-auto lg:[scrollbar-width:thin]">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2"><ReceiptTextIcon className="size-5" />Order Summary</CardTitle>
-                <CardDescription>{lines.length} items · {pieces} pcs</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form className="flex flex-col gap-3" onSubmit={placeOrder} noValidate>
+            <Card id="cart" className="scroll-mt-20 gap-0 overflow-hidden py-0 animate-in fade-in slide-in-from-right-4 duration-300 lg:sticky lg:top-20">
+              <form className="flex flex-col lg:max-h-[calc(100svh-6rem)]" onSubmit={placeOrder} noValidate>
+                <div className="flex items-center justify-between gap-2 border-b px-4 py-3">
+                  <h3 className="flex items-center gap-2 font-semibold"><ReceiptTextIcon className="size-4" />Order Summary</h3>
+                  <span className="text-xs text-muted-foreground">{lines.length} items · {pieces} pcs</span>
+                </div>
+
+                <div className="flex min-h-0 flex-1 flex-col gap-2.5 px-4 py-3 lg:overflow-y-auto lg:[scrollbar-width:thin]">
                   <CartLines menu={menu} cart={cart} setCart={setCart} />
-                  <div className="space-y-1.5 rounded-lg bg-muted/60 p-3 text-sm">
-                    <div className="flex justify-between"><span className="text-muted-foreground">Subtotal</span><span className="tabular-nums">{money(subtotal)}</span></div>
-                    <div className="flex justify-between"><span className="text-muted-foreground">Delivery Fee</span><span className="tabular-nums">{fee ? money(fee) : 'Free'}</span></div>
-                    <Separator />
-                    <div className="flex justify-between text-base font-semibold"><span>Grand Total</span><span className="tabular-nums">{money(subtotal + fee)}</span></div>
-                  </div>
 
                   <Step n={1}>Order Type</Step>
-                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+                  <div className="grid grid-cols-2 gap-2">
                     {ORDER_TYPES.map(([t, Icon, sub]) => (
                       <Choice key={t} active={orderType === t} icon={Icon} title={t} sub={sub} onClick={() => setOrderType(t)} />
                     ))}
@@ -216,12 +213,14 @@ export default function OnlineOrder() {
                   <Field id="co-name" label="Full Name *">
                     <Input id="co-name" autoComplete="name" value={form.customer_name} onChange={set('customer_name')} />
                   </Field>
-                  <Field id="co-phone" label="Phone Number *">
-                    <Input id="co-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="03XX-XXXXXXX" value={form.customer_phone} onChange={set('customer_phone')} />
-                  </Field>
-                  <Field id="co-email" label="Email (order confirmation ke liye)">
-                    <Input id="co-email" type="email" inputMode="email" autoComplete="email" value={form.customer_email} onChange={set('customer_email')} />
-                  </Field>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Field id="co-phone" label="Phone *">
+                      <Input id="co-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="03XX-XXXXXXX" value={form.customer_phone} onChange={set('customer_phone')} />
+                    </Field>
+                    <Field id="co-email" label="Email">
+                      <Input id="co-email" type="email" inputMode="email" autoComplete="email" placeholder="Optional" value={form.customer_email} onChange={set('customer_email')} />
+                    </Field>
+                  </div>
 
                   {delivery && (
                     <>
@@ -247,21 +246,29 @@ export default function OnlineOrder() {
                   )}
 
                   <Step n={delivery ? 4 : 3}>Payment Method</Step>
-                  <div className="grid gap-2">
+                  <div className="grid gap-1.5">
                     {PAYMENTS.map(([p]) => (
                       <Choice key={p} active={payment === p} icon={PAY_ICONS[p] || WalletIcon} title={p} onClick={() => setPayment(p)} />
                     ))}
                   </div>
                   <Field id="co-notes" label="Special Instructions">
-                    <Textarea id="co-notes" placeholder="e.g. extra ketchup" value={form.notes} onChange={set('notes')} />
+                    <Textarea id="co-notes" rows={2} className="min-h-14" placeholder="e.g. extra ketchup" value={form.notes} onChange={set('notes')} />
                   </Field>
+                </div>
 
+                {/* totals + Place Order: always visible at the bottom of the box */}
+                <div className="flex flex-col gap-2 border-t bg-muted/40 px-4 py-3">
+                  <div className="space-y-1 text-sm">
+                    <div className="flex justify-between"><span className="text-muted-foreground">Subtotal</span><span className="tabular-nums">{money(subtotal)}</span></div>
+                    <div className="flex justify-between"><span className="text-muted-foreground">Delivery Fee</span><span className="tabular-nums">{fee ? money(fee) : 'Free'}</span></div>
+                    <div className="flex justify-between pt-1 text-base font-semibold"><span>Grand Total</span><span className="tabular-nums">{money(subtotal + fee)}</span></div>
+                  </div>
                   <Notice text={msg.replace(/^⚠️\s*/u, '')} />
-                  <Button type="submit" size="lg" className="h-12 text-base" disabled={!lines.length || busy}>
+                  <Button type="submit" className="h-10" disabled={!lines.length || busy}>
                     <CheckCircle2Icon />{busy ? 'Order bhej rahe hain…' : `Place Order · ${money(subtotal + fee)}`}
                   </Button>
-                </form>
-              </CardContent>
+                </div>
+              </form>
             </Card>
             )}
           </div>
