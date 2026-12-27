@@ -7,12 +7,12 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 
-import { time, useTodaySale } from '../../components/TodaySale';
+import { time, useTodaySale } from '../../hooks/useTodaySale';
 import { ORDER_TYPES, money, orderCode } from '../../orderTypes';
 import { SectionTitle, StatCard } from './parts.jsx';
 
 // "Today Sale" in the new design: a large Kasirku dialog with dashboard stat cards and a table.
-// Same data as the old components/TodaySale.jsx (useTodaySale); loaded each time it opens.
+// Data from hooks/useTodaySale.js; loaded each time it opens.
 export default function TodaySale({ open, onClose }) {
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>

@@ -4,14 +4,14 @@ import {
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
-import { WEEKDAYS, hourLabel, hourRange, monthLabel, trendSummary } from '../../components/TrendCharts';
-import { useScaleReport } from '../../pages/reports/ScaleReport';
-import { rs, short, pct } from '../../pages/reports/shared';
+import { WEEKDAYS, hourLabel, hourRange, monthLabel, trendSummary } from '../../lib/reports';
+import { useScaleReport } from '../../hooks/useScaleReport';
+import { rs, short, pct } from '../../lib/reports';
 import { Notice } from '../manage/MenuManager.jsx';
 import { PageHeading, StatCard } from '../pos/parts.jsx';
 import { EmptyRow, RankList, ReportCard, SalesBars, Share } from './ui.jsx';
 
-// Daily, monthly, peak-hour and peak-day charts (same data as components/TrendCharts.jsx)
+// Daily, monthly, peak-hour and peak-day charts
 function Trends({ data }) {
   const { total, peaks, week, bestDays } = trendSummary(data);
   const withSales = data.byHour.filter(h => h.sales).map(h => h.hour);
@@ -50,7 +50,7 @@ function Trends({ data }) {
   );
 }
 
-// Scale page in the new design: every paid sale as charts + item-wise table (same data as pages/reports/ScaleReport.jsx)
+// Scale page in the new design: every paid sale as charts + item-wise table
 export default function ScaleReport() {
   const { data, error, sum, orders, activeDays, thisMonth, maxItem } = useScaleReport();
 

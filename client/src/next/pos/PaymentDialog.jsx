@@ -6,12 +6,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 
-import { usePayment } from '../../components/PaymentModal';
+import { usePayment } from '../../hooks/usePayment';
 import { money } from '../../orderTypes';
 import { noEmoji } from './OrderCard.jsx';
 
 // The payment box in the new design: Kasirku's Dialog + its checkout summary look.
-// Same props and the same logic (usePayment) as the old components/PaymentModal.jsx:
+// The logic is in hooks/usePayment.js:
 // onConfirm(amount) saves the payment; done = { label, onClick } is the print button shown after;
 // customer: the customer's name, shown on both screens (optional)
 // breakdown: optional [[label, amount], ...] (first order + reorders); extra: shown after paying; doneText: the close button's words

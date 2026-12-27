@@ -11,12 +11,12 @@ import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 
-import { useWaiters } from '../../pages/admin/Waiters';
+import { useWaiters } from '../../hooks/useWaiters';
 import { Empty, PageHeading } from '../pos/parts.jsx';
 import { Notice } from './MenuManager.jsx';
 
 // Waiters in the new design, from Kasirku's admin categories page (a table + Add / Edit / Delete dialogs).
-// Same saving rules as pages/admin/Waiters.jsx (useWaiters).
+// Logic in hooks/useWaiters.js.
 export default function Waiters() {
   const w = useWaiters();
   const { waiters, form, editId, msg, setField } = w;

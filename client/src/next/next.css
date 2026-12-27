@@ -1,28 +1,10 @@
-/* New design: how the old-page box (.legacy-zone) sits inside the new frame. Plain CSS, no scoping. */
-body.new-ui { margin: 0; }
+/* App-wide rules on top of Kasirku's theme (kasirku/kasirku.css) */
+body { margin: 0; }
 
-/* the page area under the new header: the old page keeps its own width (.container) inside */
-.legacy-zone.nx-page { flex: 1 1 auto; min-width: 0; }
-.legacy-zone.nx-page > .container { padding-top: 12px; }
-/* the reports page area: the old report pages had 1240px max inside a padded box */
-.legacy-zone.nx-rep { flex: 1 1 auto; min-width: 0; padding: 16px 22px 40px; }
-.legacy-zone.nx-rep > .rep-body { max-width: 1240px; }
-@media (max-width: 640px) { .legacy-zone.nx-rep { padding: 12px 12px 32px; } }
-
-/* pages that stay old for now and fill the window (login, bill print, customer pages) */
-.legacy-zone.nx-full { min-height: 100vh; }
-/* old modals / sheets opened from the new frame (payment box, Today Sale) */
-.legacy-zone.nx-embed { display: contents; }
-
-/* a new-design part inside an old page: Kasirku's styles apply again inside it (scripts/scope-css.js) */
-.legacy-zone .nx-island { background: transparent; }
-
-/* Print in the new design: only the page, as in the old design (no sidebar, no header, no frame) */
+/* Print: only the page (no sidebar, no header, no frame); .no-print hides buttons and filters */
 @media print {
-  body.new-ui [data-slot=sidebar], body.new-ui [data-slot=sidebar-gap], body.new-ui [data-slot=sidebar-container], body.new-ui .nx-header { display: none !important; }
-  body.new-ui [data-slot=sidebar-wrapper], body.new-ui [data-slot=sidebar-inset] { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; min-height: 0 !important; background: none !important; }
-  body.new-ui .legacy-zone.nx-rep { padding: 0; }
-  /* new-design pages: same .no-print marker as the old pages; no page padding on paper */
-  body.new-ui .no-print { display: none !important; }
-  body.new-ui .nx-page-new { padding: 0 !important; }
+  [data-slot=sidebar], [data-slot=sidebar-gap], [data-slot=sidebar-container], .nx-header { display: none !important; }
+  [data-slot=sidebar-wrapper], [data-slot=sidebar-inset] { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; min-height: 0 !important; background: none !important; }
+  .no-print { display: none !important; }
+  .nx-page-new { padding: 0 !important; }
 }

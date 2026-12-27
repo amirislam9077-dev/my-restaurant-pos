@@ -2,7 +2,7 @@ import { CalendarDaysIcon, InboxIcon, Loader2Icon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
-import { prettyDate } from '../../pages/reports/ReportsLayout';
+import { prettyDate } from '../../lib/reports';
 import { Notice } from '../manage/MenuManager.jsx';
 
 // New design: what sits above every report page (date line, error, loading, empty-period hint)

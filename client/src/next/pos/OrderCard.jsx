@@ -13,7 +13,7 @@ import { StatusBadge } from './parts.jsx';
 export const noEmoji = (text) => text.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '');
 
 // One order, as a Kasirku admin order card (pages/admin/orders/index.tsx): title + status badge, customer,
-// items, total, action buttons. Same buttons and actions as the old components/OrderCard.jsx.
+// items, total, action buttons.
 // isNew: the list's single latest order (newestOrderId) · flat: inside a table card (no own border)
 export default function OrderCard({ order, onStatus, onReorder, isNew, flat }) {
   const type = ORDER_TYPES[order.order_type];

@@ -1,6 +1,6 @@
 # My Restaurant — move to the Kasirku design
 
-Status: **approved by the owner** (27-Dec-2026). Parts 1b, 2, 3, 4 and 5 done.
+Status: **approved by the owner** (27-Dec-2026). Parts 1b, 2, 3, 4, 5 and 6 done; waiting for the owner's final OK to merge into `main` (Render).
 
 The owner chose (27-Dec-2026) to copy a **ready-made restaurant UI** — the way Amna Collection was made from the
 Khurram Studio app — instead of the Chronicle admin template started in part 1.
@@ -36,7 +36,7 @@ components work with 18).
 ## 3. Safety (same as part 1)
 
 Work stays on branch `ui-chronicle-migration` (name kept from part 1); Render deploys `main` only, so nothing goes
-live before the owner's OK. The **"New design" switch** stays (on by default, "Old design" in the user menu); the old
+live before the owner's OK. (Until part 6) the **"New design" switch** stayed (on by default, "Old design" in the user menu); the old
 `index.css` stays in `.legacy-zone` for pages not moved yet. Part 1's switch, legacy zone and both frames are **kept and
 re-skinned** with Kasirku's components; the Chronicle files were removed in part 1b.
 
@@ -67,7 +67,7 @@ re-skinned** with Kasirku's components; the Chronicle files were removed in part
 | **3. Menu manager + Manage pages + login** | products-style menu with photos, categories, waiters, QR, Today, account, login / reports password. **Done:** `client/src/next/manage/`; logic shared through `useMenuManager`, `useWaiters`, `useHistory`, `useAccount`, `useLogin` |
 | **4. Reports** | dashboard cards and Recharts charts, all 7 report pages, expenses form, print kept. **Done:** `client/src/next/reports/` (Kasirku cards, tables, Recharts bar charts in `ui.jsx`); numbers come from the same report data, with shared hooks `useOrdersReport`, `useExpenses`, `useScaleReport`, `useWaiterReport` and `salesBreakdown` in the old files |
 | **5. Customer pages** | `/online` website and `/table/:id` in Kasirku's customer menu / checkout / order status look, phone first. **Done:** `client/src/next/customer/` (sticky header with cart button, picture menu, checkout card, phone cart bar, Thank You card); logic shared through `useTablePage` and `useOnlineOrder` |
-| **6. Clean up** | new design default, switch + old pages + old CSS removed, licence notice, build check, merge to `main` (Render) after the owner's final OK |
+| **6. Clean up** | new design default, switch + old pages + old CSS removed, licence notice, build check, merge to `main` (Render) after the owner's final OK. **Done (merge pending):** the Kasirku design is the only design. Removed: the switch (`next/design.js`, `next/boot.js`, "Old design" menu item), `client/src/pages/`, the old `client/src/components/`, `index.css`, `legacy-zone.css` and `scripts/scope-css.js`. Shared logic now lives in `client/src/hooks/` and `client/src/lib/reports.js`; the layouts in `client/src/next/layouts/`; the bill / KOT page in `client/src/next/pos/BillPage.jsx` + `bill.css` (same paper layout). Licence: `THIRD_PARTY_LICENSES/` (README + kasirku-LICENSE) |
 
 **Checks after every part:** build passes; every touched page opens with real data; placing an order, reorder, close
 table, payment and change, print KOT / bill, menu add / edit / photo, expense add store exactly the same data as before

@@ -15,7 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 
 import { money, statusText } from '../../orderTypes';
-import { CITIES, DELIVERY_FEE, PAYMENTS, SLIDES, useOnlineOrder } from '../../pages/OnlineOrder';
+import { CITIES, DELIVERY_FEE, PAYMENTS, SLIDES, useOnlineOrder } from '../../hooks/useOnlineOrder';
 import { Notice } from '../manage/MenuManager.jsx';
 import MenuGrid from '../pos/MenuGrid.jsx';
 import { CartLines, CustomerHeader, MobileCartBar, scrollToId } from './parts.jsx';

@@ -8,7 +8,7 @@ import { TableCell, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 
 import { ORDER_TYPES } from '../../orderTypes';
-import { COLORS, rs } from '../../pages/reports/shared';
+import { COLORS, rs } from '../../lib/reports';
 
 // Pieces shared by the new-design report pages, in the style of Kasirku's admin dashboard
 // (pages/admin/dashboard/index.tsx, components/dashboard/*-chart.tsx).

@@ -3,14 +3,14 @@ import { CheckCircle2Icon, GlobeIcon, HourglassIcon, SigmaIcon } from 'lucide-re
 import { Card } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
-import { useOnlineOrders } from '../../pages/admin/OnlineOrders';
+import { useOnlineOrders } from '../../hooks/useOnlineOrders';
 import { money, orderCode } from '../../orderTypes';
-import { time } from '../../components/TodaySale';
+import { time } from '../../hooks/useTodaySale';
 import OrderCard from './OrderCard.jsx';
 import { Empty, PageHeading, SectionTitle, StatCard } from './parts.jsx';
 
 // Website orders in the new design: Kasirku stat cards, order cards, and a Kasirku table of today's paid ones.
-// Same data as pages/admin/OnlineOrders.jsx (useOnlineOrders).
+// Data from hooks/useOnlineOrders.js.
 export default function OnlineOrders() {
   const { list, newestId, setStatus, done, doneTotal, pendingTotal } = useOnlineOrders();
 

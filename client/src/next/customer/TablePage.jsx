@@ -5,13 +5,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Textarea } from '@/components/ui/textarea';
 
 import { money, orderCode } from '../../orderTypes';
-import { useTablePage } from '../../pages/TablePage';
+import { useTablePage } from '../../hooks/useTablePage';
 import { Notice } from '../manage/MenuManager.jsx';
 import MenuGrid from '../pos/MenuGrid.jsx';
 import { StatusBadge } from '../pos/parts.jsx';
 import { CartLines, CustomerHeader, MobileCartBar, scrollToId } from './parts.jsx';
 
-// QR table menu in the new design (Kasirku customer menu + order status); same ordering as pages/TablePage.jsx
+// QR table menu in the new design (Kasirku customer menu + order status); logic in hooks/useTablePage.js
 export default function TablePage() {
   const { id, menu, cart, setCart, note, setNote, orders, msg, busy, placeOrder, runningTotal } = useTablePage();
   const count = Object.values(cart).reduce((s, q) => s + q, 0);

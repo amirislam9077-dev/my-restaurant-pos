@@ -6,13 +6,13 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
-import { useHistory } from '../../pages/admin/History';
+import { useHistory } from '../../hooks/useHistory';
 import { ORDER_TYPES, money, orderCode } from '../../orderTypes';
 import { Empty, PageHeading, StatCard } from '../pos/parts.jsx';
 
 const hhmm = (d) => new Date(d).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
-// Today's closed orders in the new design: Kasirku stat cards + table. Same data as pages/admin/History.jsx.
+// Today's closed orders in the new design: Kasirku stat cards + table.
 export default function History() {
   const { orders, list, paid, total } = useHistory();
 

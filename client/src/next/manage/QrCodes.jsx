@@ -12,7 +12,7 @@ import { api } from '../../api';
 import { PageHeading } from '../pos/parts.jsx';
 
 // Table QR codes in the new design: Kasirku cards, one per table; Print gives only the cards
-// (frame and the controls are .no-print). Same links as pages/admin/QrCodes.jsx.
+// (frame and the controls are .no-print).
 export default function QrCodes() {
   const { tables } = useOutletContext();
   const [base, setBase] = useState(window.location.origin);

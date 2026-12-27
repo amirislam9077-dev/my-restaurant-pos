@@ -13,13 +13,13 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 
-import useOrderComposer, { CASH_CUSTOMER, NEW_WAITER } from '../../components/useOrderComposer';
+import useOrderComposer, { CASH_CUSTOMER, NEW_WAITER } from '../../hooks/useOrderComposer';
 import { money, orderCode } from '../../orderTypes';
 import MenuGrid from './MenuGrid.jsx';
 import PaymentDialog from './PaymentDialog.jsx';
 
 // Whether the order message went out by WhatsApp / Email; a one-click manual send otherwise
-// (same rules as the old components/NotifyStatus.jsx)
+//
 export function NotifyLinks({ notify }) {
   if (!notify) return null;
   const rows = [
@@ -47,7 +47,7 @@ export function NotifyLinks({ notify }) {
 
 // The new-design "new order" box: Kasirku's menu cards on the left, its cart + customer information cards on the
 // right (pages/admin/orders/index.tsx "Create Order" dialog), a bottom bar + sheet on phones.
-// All saving, payment and print rules come from useOrderComposer, shared with the old components/OrderComposer.jsx.
+// All saving, payment and print rules come from useOrderComposer.
 // heading: the page title, put above the menu only, so the cart column starts at the top of the page
 export default function OrderComposer({ type, tableId, defaultWaiterId, reorderFrom, onSaved, heading }) {
   const c = useOrderComposer({ type, tableId, defaultWaiterId, reorderFrom, onSaved });

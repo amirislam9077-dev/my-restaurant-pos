@@ -1,24 +1,23 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import App from './App';
-import './index.css';
-import { wantsNewDesign, newDesignFailed } from './next/design.js';
 
-const render = () => ReactDOM.createRoot(document.getElementById('root')).render(
+// Kasirku's look (MIT, THIRD_PARTY_LICENSES/kasirku-LICENSE): Instrument Sans + Tailwind theme
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import './kasirku/kasirku.css';
+import './next/next.css';
+import { initializeTheme } from './kasirku/hooks/use-appearance';
+import App from './App';
+
+document.body.classList.add('font-sans', 'antialiased'); // Kasirku's <body class="font-sans antialiased">
+initializeTheme(); // Light / Dark / System (saved as "appearance")
+
+ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <App />
     </BrowserRouter>
   </React.StrictMode>
 );
-
-// "New design" switch on: load the new CSS first; if anything fails the app opens in the old design
-if (wantsNewDesign()) {
-  import('./next/boot.js').then((b) => b.start()).then(render, (e) => {
-    console.warn('new design could not load — back to the old design', e);
-    newDesignFailed();
-  });
-} else {
-  render();
-}

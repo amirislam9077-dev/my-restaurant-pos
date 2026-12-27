@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 
-import { useMenuManager } from '../../pages/admin/MenuManager';
+import { useMenuManager } from '../../hooks/useMenuManager';
 import { money } from '../../orderTypes';
 import { ItemPhoto } from '../pos/MenuGrid.jsx';
 import { Empty, PageHeading } from '../pos/parts.jsx';
@@ -31,7 +31,7 @@ export function Notice({ text }) {
 
 // Menu items in the new design, from Kasirku's admin products page (pages/admin/products/index.tsx):
 // search + category filter, product cards with photo, category badge, price, Edit / Delete, and Add / Edit / Delete
-// dialogs. Same saving, photo upload and delete rules as pages/admin/MenuManager.jsx (useMenuManager).
+// dialogs. Logic in hooks/useMenuManager.js.
 export default function MenuManager() {
   const m = useMenuManager();
   const { items, form, editId, msg, uploading, setField, pickImage, categories } = m;

@@ -33,8 +33,7 @@ function titleOf(pathname) {
   return '';
 }
 
-// legacy: the page is not moved yet (old look, inside the old .container)
-export default function PosFrame({ counts, onTodaySale, user, onLogout, error, legacy, children }) {
+export default function PosFrame({ counts, onTodaySale, user, onLogout, error, children }) {
   const { pathname } = useLocation();
   const groups = [
     {
@@ -60,10 +59,9 @@ export default function PosFrame({ counts, onTodaySale, user, onLogout, error, l
       user={user}
       onLogout={onLogout}
       error={error}
-      legacy={legacy}
       actions={<Button variant="outline" size="sm" onClick={onTodaySale}><WalletIcon />Today Sale</Button>}
     >
-      {legacy ? <main className="container">{children}</main> : children}
+      {children}
     </Frame>
   );
 }

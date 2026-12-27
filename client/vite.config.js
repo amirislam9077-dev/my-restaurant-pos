@@ -2,17 +2,14 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'node:url';
-import scopeCss from './scripts/scope-css.js';
 
 export default defineConfig({
-  // tailwindcss: only for src/kasirku/kasirku.css (the "New design" switch) — the old index.css has no Tailwind in it
+  // tailwindcss: src/kasirku/kasirku.css (Kasirku's theme)
   plugins: [react(), tailwindcss()],
   resolve: {
     // Kasirku's files import each other as "@/components/ui/…", "@/lib/utils", "@/hooks/…"
     alias: { '@': fileURLToPath(new URL('./src/kasirku', import.meta.url)) },
   },
-  // keeps the new design off the old pages and the old styles off the new parts (MIGRATION_PLAN.md §3)
-  css: { postcss: { plugins: [scopeCss()] } },
   server: {
     port: 5173,
     host: true,

@@ -7,15 +7,15 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
-import { CATEGORIES, useExpenses } from '../../pages/reports/Expenses';
-import { rs, short, pct } from '../../pages/reports/shared';
+import { CATEGORIES, useExpenses } from '../../hooks/useExpenses';
+import { rs, short, pct } from '../../lib/reports';
 import { Notice } from '../manage/MenuManager.jsx';
 import { PageHeading, StatCard } from '../pos/parts.jsx';
 import { EmptyRow, ReportCard, Share } from './ui.jsx';
 
 const R = 'text-right tabular-nums whitespace-nowrap';
 
-// Expenses in the new design: the same form, figures and saving as pages/reports/Expenses.jsx
+// Expenses in the new design; logic in hooks/useExpenses.js
 export default function Expenses() {
   const { report, list, form, editId, msg, set, save, edit, remove, total, cats, cancelEdit } = useExpenses();
   const [toDelete, setToDelete] = useState(null);

@@ -7,7 +7,7 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
-import { useMenuPicker } from '../../components/MenuPicker';
+import { useMenuPicker } from '../../hooks/useMenuPicker';
 import { money } from '../../orderTypes';
 import { Empty } from './parts.jsx';
 
@@ -25,7 +25,7 @@ export function ItemPhoto({ item, className }) {
 
 // The picture menu in the new design, from Kasirku's customer menu (pages/customer/index.tsx):
 // search box, category filter, product cards with photo, price and an Add / − n + control.
-// Same search, categories and cart rules as the old MenuPicker (useMenuPicker). cart = { [menuItemId]: qty }
+// Search, categories and cart rules: hooks/useMenuPicker.js. cart = { [menuItemId]: qty }
 export default function MenuGrid({ menu, cart, setCart }) {
   const { search, setSearch, category, setCategory, change, categories, shown, sections } = useMenuPicker(menu, setCart);
 

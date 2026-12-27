@@ -3,12 +3,12 @@ import { BanknoteIcon, BarChart3Icon, CalculatorIcon, ClockIcon, ReceiptIcon, Sh
 
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
-import { hourLabel, salesBreakdown } from '../../pages/reports/SalesReport';
-import { rs, short, pct } from '../../pages/reports/shared';
+import { hourLabel, salesBreakdown } from '../../lib/reports';
+import { rs, short, pct } from '../../lib/reports';
 import { PageHeading, StatCard } from '../pos/parts.jsx';
 import { EmptyRow, ReportCard, SalesBars, Share, TypeName } from './ui.jsx';
 
-// Sales report in the new design; same figures as pages/reports/SalesReport.jsx
+// Sales report in the new design.
 export default function SalesReport() {
   const { report, from, to } = useOutletContext();
   const navigate = useNavigate();

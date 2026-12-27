@@ -8,10 +8,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
-import { WEEKDAYS, hourRange, trendSummary } from '../../components/TrendCharts';
+import { WEEKDAYS, hourRange, trendSummary } from '../../lib/reports';
 import { ORDER_TYPES, orderCode } from '../../orderTypes';
-import { useOrdersReport } from '../../pages/reports/OrdersReport';
-import { rs, short, pct } from '../../pages/reports/shared';
+import { useOrdersReport } from '../../hooks/useOrdersReport';
+import { rs, short, pct } from '../../lib/reports';
 import { Notice } from '../manage/MenuManager.jsx';
 import { PageHeading, StatCard, StatusBadge } from '../pos/parts.jsx';
 import { EmptyRow, ReportCard, Share, TypeName } from './ui.jsx';
@@ -20,7 +20,7 @@ const TYPES = [['', 'All'], ...Object.entries(ORDER_TYPES).map(([k, t]) => [k, t
 const time = (d) => new Date(d).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const R = 'text-right tabular-nums whitespace-nowrap';
 
-// Detail of one order type in the new design; same data as pages/reports/OrdersReport.jsx
+// Detail of one order type in the new design.
 export default function OrdersReport() {
   const { report, type, data, error, open, setOpen, trends, pending, pickType, orders, sales, itemsSold, daily, byType, items, showWaiter, cols } = useOrdersReport();
   const label = type ? ORDER_TYPES[type].label : 'All orders';

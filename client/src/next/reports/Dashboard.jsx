@@ -5,12 +5,12 @@ import {
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
-import { rs, pct, short } from '../../pages/reports/shared';
+import { rs, pct, short } from '../../lib/reports';
 import { PageHeading, StatCard } from '../pos/parts.jsx';
 import { EmptyRow, ProfitValue, ReportCard, SalesBars, Share, TypeName } from './ui.jsx';
 
 // Owner dashboard in the new design, from Kasirku's admin dashboard (stat cards, revenue chart, tables).
-// Same report data and numbers as pages/reports/Dashboard.jsx.
+// Report data comes from ReportsLayout (Outlet context).
 export default function Dashboard() {
   const { report, from, to } = useOutletContext();
   const navigate = useNavigate();

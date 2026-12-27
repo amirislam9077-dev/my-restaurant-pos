@@ -7,7 +7,7 @@ import OrderComposer from './OrderComposer.jsx';
 import OrderSummaryList from './OrderSummaryList.jsx';
 import { PageHeading, SectionTitle } from './parts.jsx';
 
-// Takeaway (counter) and Phone orders in the new design; same lists and rules as pages/admin/CounterOrders.jsx
+// Takeaway (counter) and Phone orders in the new design.
 export default function CounterOrders({ type }) {
   const { orders, reload, setStatus } = useOutletContext();
   const [reorderFrom, setReorderFrom] = useState(null);

@@ -1,0 +1,39 @@
+/* Printed slips (thermal printer, 72mm paper): the kitchen ticket and the customer bill.
+   Taken from the old index.css; always black on white paper, also in dark mode. */
+.receipt { max-width: 340px; margin: 0 auto; background: #fff; color: #111; padding: 18px; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.35; text-align: center; }
+.receipt h2 { margin: 0; font-size: 1.35em; font-weight: 700; }
+.receipt p { margin: 6px 0; }
+.receipt .line { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; text-align: left; }
+.receipt table { width: 100%; border-collapse: collapse; text-align: left; }
+.receipt th, .receipt td { padding: 3px 0; }
+.receipt th { font-weight: 700; }
+.receipt td:nth-child(n+2), .receipt th:nth-child(n+2) { text-align: right; }
+.receipt hr { border: 0; border-top: 1px dashed #333; margin: 8px 0; }
+.receipt .grand { font-size: 18px; font-weight: 700; }
+
+.slips { display: flex; gap: 20px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.slips .receipt { margin: 0; box-shadow: 0 2px 10px rgba(0, 0, 0, .12); width: 320px; max-width: 100%; border-radius: 6px; }
+
+.kot h2 { letter-spacing: 2px; }
+.kot-big { font-size: 18px; font-weight: 700; margin: 6px 0; }
+.kot table td { font-size: 17px; font-weight: 700; padding: 4px 0; text-align: left !important; }
+.kot td.kot-qty { width: 48px; }
+.kot-note { font-size: 16px; font-weight: 700; text-align: left; }
+.kot-waiter { font-weight: 700; }
+.kot-extra { border: 2px solid #111; font-size: 18px; font-weight: 800; letter-spacing: 1px; padding: 4px; margin: 6px 0; }
+.bill-order-no { font-size: 26px; font-weight: 900; letter-spacing: 2px; border: 3px solid #111; border-radius: 6px; padding: 6px 4px; margin: 8px 0; text-align: center; }
+.paid-stamp { margin: 8px auto 0; border: 3px solid #111; display: inline-block; padding: 2px 14px; font-size: 20px; font-weight: 800; letter-spacing: 4px; transform: rotate(-6deg); }
+
+@media (max-width: 640px) {
+  .receipt { padding: 14px; font-size: 13px; }
+  .slips .receipt { width: 100%; }
+}
+
+@media print {
+  body { background: #fff !important; }
+  .slips { display: block; }
+  .slips .receipt { box-shadow: none; width: 72mm; padding: 0; border-radius: 0; }
+  .bill-order-no { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Each slip on its own page = separate cut on a thermal printer */
+  .slip + .slip { break-before: page; page-break-before: always; }
+}

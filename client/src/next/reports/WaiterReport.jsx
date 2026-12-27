@@ -4,12 +4,12 @@ import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 
-import { useWaiterReport } from '../../pages/reports/WaiterReport';
-import { rs, short, pct } from '../../pages/reports/shared';
+import { useWaiterReport } from '../../hooks/useWaiterReport';
+import { rs, short, pct } from '../../lib/reports';
 import { PageHeading, StatCard } from '../pos/parts.jsx';
 import { EmptyRow, ReportCard, SalesBars, Share } from './ui.jsx';
 
-// Waiter performance in the new design; same figures as pages/reports/WaiterReport.jsx
+// Waiter performance in the new design.
 export default function WaiterReport() {
   const { waiters, working, totalSales, maxSales, selected, setSelectedId, selDaily } = useWaiterReport();
 

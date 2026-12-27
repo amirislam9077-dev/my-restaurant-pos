@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, Table
 import { cn } from '@/lib/utils';
 
 import { ORDER_TYPES } from '../../orderTypes';
-import { COLORS, rs, short, pct } from '../../pages/reports/shared';
+import { COLORS, rs, short, pct } from '../../lib/reports';
 import { PageHeading, StatCard } from '../pos/parts.jsx';
 import { ProfitValue, ReportCard, SalesBars } from './ui.jsx';
 
@@ -16,7 +16,7 @@ const Line = ({ label, value, className }) => (
   </div>
 );
 
-// Profit & loss statement in the new design: sales minus expenses (same figures as pages/reports/ProfitLoss.jsx)
+// Profit & loss statement in the new design: sales minus expenses
 export default function ProfitLoss() {
   const { report } = useOutletContext();
   const { summary: s, daily, byType, expenseByCategory } = report;

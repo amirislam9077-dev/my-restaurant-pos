@@ -3,14 +3,14 @@
  *   nav-main.tsx, nav-user.tsx, user-info.tsx, user-menu-content.tsx, breadcrumbs.tsx, app-sidebar-header.tsx,
  *   appearance-dropdown.tsx, app-logo.tsx
  * Changes: Inertia's Link / usePage / router → react-router; menu groups with labels, order-count badges and
- * new-tab links; the user menu has Logout and "Old design" instead of Kasirku's Settings / route('logout');
+ * new-tab links; the user menu has Logout instead of Kasirku's Settings / route('logout');
  * the logo says "My Restaurant". Class names and look are Kasirku's.
  */
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
-    DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+    DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import {
     SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarTrigger, useSidebar,
@@ -22,7 +22,7 @@ import { useAppearance } from '@/hooks/use-appearance';
 import { useInitials } from '@/hooks/use-initials';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
-import { ChevronsUpDown, ExternalLink, LogOut, Moon, Palette, Sun, UtensilsCrossed, type LucideIcon } from 'lucide-react';
+import { ChevronsUpDown, ExternalLink, LogOut, Moon, Sun, UtensilsCrossed, type LucideIcon } from 'lucide-react';
 import { Fragment, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
@@ -128,7 +128,7 @@ export function UserInfo({ name, sub }: { name: string; sub?: string }) {
 }
 
 // ---------- nav-user.tsx + user-menu-content.tsx ----------
-export function NavUser({ name, onLogout, onOldDesign }: { name: string; onLogout: () => void; onOldDesign: () => void }) {
+export function NavUser({ name, onLogout }: { name: string; onLogout: () => void }) {
     const { state } = useSidebar();
     const isMobile = useIsMobile();
     return (
@@ -151,13 +151,6 @@ export function NavUser({ name, onLogout, onOldDesign }: { name: string; onLogou
                                 <UserInfo name={name} sub="Admin" />
                             </div>
                         </DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuGroup>
-                            <DropdownMenuItem onClick={onOldDesign}>
-                                <Palette className="mr-2" />
-                                Old design
-                            </DropdownMenuItem>
-                        </DropdownMenuGroup>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem onClick={onLogout}>
                             <LogOut className="mr-2" />

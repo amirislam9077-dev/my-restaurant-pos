@@ -5,14 +5,14 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
-import { useDineIn } from '../../pages/admin/DineIn';
+import { useDineIn } from '../../hooks/useDineIn';
 import { money } from '../../orderTypes';
 import OrderCard from './OrderCard.jsx';
 import OrderComposer from './OrderComposer.jsx';
 import { Empty, PageHeading, SectionTitle } from './parts.jsx';
 
 // Dine-In in the new design: table buttons, the picked table's new-order box, and every table's orders as one card
-// each (Kasirku card + badges). Same state and actions as the old pages/admin/DineIn.jsx (useDineIn).
+// each (Kasirku card + badges). Logic in hooks/useDineIn.js.
 export default function DineIn() {
   const { tables, reload, setStatus, payTable, selected, reorderFrom, pickTable, reorder, newestId, shown, groups } = useDineIn();
 

@@ -4,12 +4,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 
-import { useAccount } from '../../pages/admin/Account';
+import { useAccount } from '../../hooks/useAccount';
 import { PageHeading } from '../pos/parts.jsx';
 import { Notice } from './MenuManager.jsx';
 
 // Login email + password in the new design, from Kasirku's settings/profile + settings/password pages.
-// Same saving as pages/admin/Account.jsx (useAccount).
+// Logic in hooks/useAccount.js.
 export default function Account() {
   const a = useAccount();
 

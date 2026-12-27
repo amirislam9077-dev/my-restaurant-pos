@@ -1,12 +1,11 @@
-/* My Restaurant: Kasirku theme (resources/css/app.css of github.com/rezadrian01/kasirku @48e3035, MIT) for the
-   "New design" switch. Loaded only when the switch is on; scripts/scope-css.js keeps every rule off the old pages
-   (.legacy-zone). Changes from Kasirku: Tailwind scans only the new-design code (not Laravel views), font from
-   @fontsource instead of fonts.bunny.net. */
+/* My Restaurant: Kasirku theme (resources/css/app.css of github.com/rezadrian01/kasirku @48e3035, MIT; licence in
+   THIRD_PARTY_LICENSES/kasirku-LICENSE). Changes from Kasirku: Tailwind scans only this app's code (not Laravel views), font from
+   @fontsource instead of fonts.bunny.net, blue primary colour. */
 @import 'tailwindcss' source(none);
 
 @plugin 'tailwindcss-animate';
 
-/* scan only the new-design code, so the old pages' class names (grid, hidden, border …) get no Tailwind rules */
+/* scan the app code: Kasirku's components (./) and the pages (../next) */
 @source './';
 @source '../next';
 @custom-variant dark (&:is(.dark *));
