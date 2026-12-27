@@ -21,6 +21,8 @@ app.use('/uploads', express.static(fileURLToPath(UPLOAD_DIR)));
 const STATUSES = ['pending', 'accepted', 'served', 'paid', 'cancelled'];
 const ORDER_TYPES = ['dine_in', 'takeaway', 'phone', 'online'];
 const ACTIVE = "('pending','accepted','served')";
+// A counter takeaway paid today whose food is not handed over yet stays on the POS until marked served
+const PAID_NOT_SERVED = "(order_type = 'takeaway' AND status = 'paid' AND served_at IS NULL AND DATE(created_at) = CURDATE())";
 
 // ---------- Auth ----------
 app.post('/api/auth/login', async (req, res) => {
@@ -249,7 +251,7 @@ async function loadOrders(where, params, limit = '') {
 app.get('/api/orders', requireAdmin, async (req, res) => {
   const where = req.query.history
     ? "WHERE status IN ('paid','cancelled') AND DATE(created_at) = CURDATE()"
-    : `WHERE status IN ${ACTIVE}`;
+    : `WHERE status IN ${ACTIVE} OR ${PAID_NOT_SERVED}`;
   res.json(await loadOrders(where, [], req.query.history ? 'LIMIT 200' : ''));
 });
 
@@ -405,11 +407,19 @@ app.patch('/api/orders/:id', requireAdmin, async (req, res) => {
     await pool.query('UPDATE orders SET status = ?, paid_amount = ?, paid_at = NOW() WHERE id = ?', [status, paid, req.params.id]);
     return res.json({ ok: true, total: order.total, paid_amount: paid });
   }
-  // paid_at = when the money came in (used by the sales reports)
+  // paid_at = when the money came in (used by the sales reports); served_at = when the food was handed over
   await pool.query(
-    `UPDATE orders SET status = ?, paid_at = IF(? = 'paid', COALESCE(paid_at, NOW()), paid_at) WHERE id = ?`,
-    [status, status, req.params.id]
+    `UPDATE orders SET status = ?, paid_at = IF(? = 'paid', COALESCE(paid_at, NOW()), paid_at),
+       served_at = IF(? = 'served', COALESCE(served_at, NOW()), served_at) WHERE id = ?`,
+    [status, status, status, req.params.id]
   );
+  res.json({ ok: true });
+});
+
+// Food handed over for an order that is already paid (counter takeaway): only served_at changes, the sale stays as it is
+app.patch('/api/orders/:id/served', requireAdmin, async (req, res) => {
+  const [r] = await pool.query('UPDATE orders SET served_at = COALESCE(served_at, NOW()) WHERE id = ?', [req.params.id]);
+  if (!r.affectedRows) return res.status(404).json({ error: 'Order not found' });
   res.json({ ok: true });
 });
 

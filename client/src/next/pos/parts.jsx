@@ -2,7 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
-import { statusText } from '../../orderTypes';
+import { paidNotServed, statusText } from '../../orderTypes';
 
 // Small pieces shared by the new-design POS pages, in the style of Kasirku's admin pages
 // (pages/admin/orders/index.tsx, pages/admin/dashboard/index.tsx).
@@ -19,7 +19,10 @@ const STATUS_VARIANT = { pending: 'default', accepted: 'secondary', served: 'def
 
 export function StatusBadge({ order }) {
   return (
-    <Badge variant={STATUS_VARIANT[order.status] || 'outline'} className={STATUS_CLASS[order.status]}>
+    <Badge
+      variant={STATUS_VARIANT[order.status] || 'outline'}
+      className={paidNotServed(order) ? 'border-status-good text-status-good' : STATUS_CLASS[order.status]}
+    >
       {statusText(order)}
     </Badge>
   );

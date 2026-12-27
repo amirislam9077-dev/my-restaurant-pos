@@ -301,7 +301,14 @@ export default function OrderComposer({ type, tableId, defaultWaiterId, reorderF
           onConfirm={payNow}
           onClose={endPay}
           done={c.paidOrder && { label: 'Print', onClick: () => c.printOrder(c.paidOrder.id, 'both') }}
-          extra={c.paidOrder && <NotifyLinks notify={c.paidOrder.notify} />}
+          extra={c.paidOrder && (
+            <>
+              <p className="rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">
+                Order <b className="text-foreground">Paid · serve baaki</b> mein hai. Khana dene ke baad wahan <b className="text-foreground">Mark Served</b> dabayein.
+              </p>
+              <NotifyLinks notify={c.paidOrder.notify} />
+            </>
+          )}
           doneText="Naya Order"
         />
       )}

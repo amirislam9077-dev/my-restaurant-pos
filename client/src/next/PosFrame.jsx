@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import Frame from './Frame.jsx';
 
 // The POS (counter) in the new design: the old order tabs + the old header's Manage menu, as one sidebar.
-// counts: { dine_in: { n, fresh }, … } from AdminLayout (the same numbers the old tabs showed).
+// counts: { dine_in: { n, fresh, serve }, … } from AdminLayout (the same numbers the old tabs showed).
 const ORDERS = [
   ['/', 'Dine-In', 'dine_in', UtensilsIcon],
   ['/takeaway', 'Takeaway', 'takeaway', ShoppingBagIcon],
@@ -41,6 +41,8 @@ export default function PosFrame({ counts, onTodaySale, user, onLogout, error, l
       label: 'Orders',
       items: ORDERS.map(([href, title, type, icon]) => ({
         href, title, icon, end: true, badge: counts[type]?.n || 0, badgeNew: !!counts[type]?.fresh,
+        // paid counter takeaways whose food is not handed over yet
+        sub: counts[type]?.serve ? { title: 'Serve baaki', href: `${href}#serve`, count: counts[type].serve } : undefined,
       })),
     },
     { label: 'Manage', items: MANAGE.map(([href, title, icon]) => ({ href, title, icon, end: true })) },

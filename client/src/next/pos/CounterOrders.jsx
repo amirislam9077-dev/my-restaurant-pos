@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { useOutletContext } from 'react-router-dom';
-import { ClipboardListIcon } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useLocation, useOutletContext } from 'react-router-dom';
+import { ClipboardListIcon, HandPlatterIcon, HourglassIcon } from 'lucide-react';
 
-import { ORDER_TYPES, newestOrderId } from '../../orderTypes';
+import { ORDER_TYPES, newestOrderId, paidNotServed } from '../../orderTypes';
 import OrderCard from './OrderCard.jsx';
 import OrderComposer from './OrderComposer.jsx';
 import { Empty, PageHeading, SectionTitle } from './parts.jsx';
@@ -14,6 +14,21 @@ export default function CounterOrders({ type }) {
   const list = orders.filter((o) => o.order_type === type);
   const newestId = newestOrderId(list);
   const info = ORDER_TYPES[type];
+  // Takeaway: paid at the counter but food not handed over yet, and leftovers that still need payment
+  const toServe = list.filter(paidNotServed);
+  const unpaid = list.filter((o) => !paidNotServed(o));
+  // sidebar 'Serve baaki' link: /takeaway#serve jumps to that list
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    if (hash === '#serve') document.getElementById('serve')?.scrollIntoView({ behavior: 'smooth' });
+  }, [hash, key, toServe.length > 0]);
+  const cards = (l) => (
+    <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {l.map((o) => (
+        <OrderCard key={o.id} order={o} onStatus={setStatus} onReorder={(o2) => setReorderFrom({ ...o2 })} isNew={o.id === newestId} />
+      ))}
+    </div>
+  );
 
   return (
     <>
@@ -23,18 +38,27 @@ export default function CounterOrders({ type }) {
       />
       <OrderComposer type={type} reorderFrom={reorderFrom} onSaved={reload} />
 
-      {/* Takeaway is paid at the counter, so this only lists leftovers that still need payment */}
-      {(type !== 'takeaway' || list.length > 0) && (
+      {type === 'takeaway' ? (
+        <>
+          {toServe.length > 0 && (
+            <section id="serve" className="flex scroll-mt-4 flex-col gap-4">
+              <SectionTitle count={toServe.length}><HandPlatterIcon className="size-5" />Paid · serve baaki</SectionTitle>
+              {cards(toServe)}
+            </section>
+          )}
+          {/* Takeaway is paid at the counter, so this only lists leftovers that still need payment */}
+          {unpaid.length > 0 && (
+            <section className="flex flex-col gap-4">
+              <SectionTitle count={unpaid.length}><HourglassIcon className="size-5" />Payment baaki</SectionTitle>
+              {cards(unpaid)}
+            </section>
+          )}
+        </>
+      ) : (
         <section className="flex flex-col gap-4">
-          <SectionTitle count={list.length}>
-            {type === 'takeaway' ? `Pending ${info.label} orders · payment baaki` : `Active ${info.label} orders`}
-          </SectionTitle>
+          <SectionTitle count={list.length}>Active {info.label} orders</SectionTitle>
           {!list.length && <Empty icon={ClipboardListIcon} title="Koi active order nahi" />}
-          <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {list.map((o) => (
-              <OrderCard key={o.id} order={o} onStatus={setStatus} onReorder={(o2) => setReorderFrom({ ...o2 })} isNew={o.id === newestId} />
-            ))}
-          </div>
+          {cards(list)}
         </section>
       )}
     </>

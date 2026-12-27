@@ -14,6 +14,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 import {
     SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarTrigger, useSidebar,
+    SidebarMenuSub,
+    SidebarMenuSubButton,
+    SidebarMenuSubItem,
 } from '@/components/ui/sidebar';
 import { useAppearance } from '@/hooks/use-appearance';
 import { useInitials } from '@/hooks/use-initials';
@@ -34,6 +37,8 @@ export interface NavItem {
     /** order count; badgeNew = a new (pending) order is waiting */
     badge?: number;
     badgeNew?: boolean;
+    /** a line under the item with its own count, e.g. Takeaway → 'Serve baaki 2' (hidden when 0) */
+    sub?: { title: string; href: string; count: number };
     /** opens in a new tab */
     external?: boolean;
 }
@@ -85,6 +90,19 @@ export function NavMain({ label, items = [] }: { label?: string; items: NavItem[
                             <SidebarMenuBadge className={cn('rounded-full', item.badgeNew ? 'bg-status-critical text-white peer-hover/menu-button:text-white peer-data-[active=true]/menu-button:text-white' : 'bg-sidebar-accent')}>
                                 {item.badge}
                             </SidebarMenuBadge>
+                        )}
+                        {!!item.sub?.count && (
+                            <SidebarMenuSub>
+                                <SidebarMenuSubItem>
+                                    <SidebarMenuSubButton asChild size="sm">
+                                        <Link to={item.sub.href}>
+                                            <span className="size-2 shrink-0 rounded-full bg-status-warning" />
+                                            <span>{item.sub.title}</span>
+                                            <span className="ml-auto rounded-full bg-status-warning px-1.5 text-[11px] font-medium text-black tabular-nums">{item.sub.count}</span>
+                                        </Link>
+                                    </SidebarMenuSubButton>
+                                </SidebarMenuSubItem>
+                            </SidebarMenuSub>
                         )}
                     </SidebarMenuItem>
                 ))}

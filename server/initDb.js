@@ -51,6 +51,12 @@ if (!(await hasColumn('orders', 'paid_at'))) {
   // Older paid orders: best guess is the time they were created
   await conn.query(`UPDATE hotel_db.orders SET paid_at = created_at WHERE status = 'paid' AND paid_at IS NULL`);
 }
+// served_at = when the food was handed over. A counter takeaway is paid first and served later, so 'paid' alone
+// does not say it was served. Orders already served or paid before this column count as served.
+if (!(await hasColumn('orders', 'served_at'))) {
+  await conn.query('ALTER TABLE hotel_db.orders ADD COLUMN served_at TIMESTAMP NULL AFTER paid_at');
+  await conn.query("UPDATE hotel_db.orders SET served_at = COALESCE(paid_at, created_at) WHERE status IN ('served','paid')");
+}
 if (!(await hasColumn('orders', 'order_no'))) {
   await conn.query('ALTER TABLE hotel_db.orders ADD COLUMN order_no INT NULL AFTER order_type');
 }

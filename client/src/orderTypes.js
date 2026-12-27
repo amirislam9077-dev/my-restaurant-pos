@@ -11,6 +11,9 @@ export function orderCode(order) {
   return `${prefix}-${String(order.order_no ?? order.id).padStart(2, '0')}`;
 }
 
+// Counter takeaway paid first, food not handed over yet (the server keeps these on the POS until served)
+export const paidNotServed = (order) => order.status === 'paid' && !order.served_at;
+
 // Customer-facing status text per order type
 export function statusText(order) {
   const delivery = order.order_type === 'phone' || order.order_type === 'online';
@@ -18,13 +21,15 @@ export function statusText(order) {
     pending: 'New · waiting',
     accepted: 'Preparing',
     served: order.order_type === 'dine_in' ? 'Served' : delivery && order.address ? 'Out for delivery' : 'Ready',
-    paid: 'Paid',
+    paid: paidNotServed(order) ? 'Paid · serve baaki' : 'Paid',
     cancelled: 'Cancelled',
   }[order.status];
 }
 
 // Admin next-step buttons per status
 export function nextActions(order) {
+  // Paid at the counter, food still to hand over: 'served' only marks it served, the payment stays
+  if (paidNotServed(order)) return [['handover', '✅ Mark Served']];
   // Counter takeaway is closed by taking payment, never left pending
   if (order.order_type === 'takeaway' && ['pending', 'accepted', 'served'].includes(order.status)) {
     return [['paid', '💰 Receive Payment'], ['cancelled', 'Cancel']];

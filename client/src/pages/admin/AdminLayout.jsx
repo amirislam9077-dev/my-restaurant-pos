@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { api, auth } from '../../api';
 import PaymentModal from '../../components/PaymentModal';
 import TodaySale from '../../components/TodaySale';
-import { orderCode } from '../../orderTypes';
+import { orderCode, paidNotServed } from '../../orderTypes';
 import { isNewDesign, canNewDesign, setNewDesign } from '../../next/design.js';
 
 // New design: the Kasirku frame (loaded only when the switch is on)
@@ -50,6 +50,8 @@ export default function AdminLayout() {
   const [payFor, setPayFor] = useState(null);
 
   const setStatus = async (id, status) => {
+    // a paid counter takeaway handed over: only served_at changes
+    if (status === 'handover') { await api.markServed(id); return reload(); }
     if (status === 'paid') {
       const order = orders.find(o => o.id === id);
       // Dine-in: the customer pays the whole table at once (first order + all reorders)
@@ -116,7 +118,7 @@ export default function AdminLayout() {
 
   // New design: same data, payment box and Today Sale; the frame (sidebar + header) replaces the old header and tabs
   if (isNewDesign()) {
-    const counts = Object.fromEntries(['dine_in', 'takeaway', 'phone', 'online'].map(t => [t, { n: count(t), fresh: newCount(t) > 0 }]));
+    const counts = Object.fromEntries(['dine_in', 'takeaway', 'phone', 'online'].map(t => [t, { n: count(t), fresh: newCount(t) > 0, serve: orders.filter(o => o.order_type === t && paidNotServed(o)).length }]));
     return (
       <Suspense fallback={null}>
         <PosFrame counts={counts} onTodaySale={() => setTodayOpen(true)} user={auth.user()} onLogout={logout} error={error} legacy={!MOVED.includes(pathname)}>

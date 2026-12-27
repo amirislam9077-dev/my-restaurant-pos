@@ -68,4 +68,6 @@ export const api = {
   track: (id) => request(`/api/track/${id}`),
   placeOrder: (body) => request('/api/orders', { method: 'POST', body }),
   setStatus: (id, status, paid_amount) => request(`/api/orders/${id}`, { method: 'PATCH', body: { status, paid_amount } }),
+  // food handed over for an already-paid order (counter takeaway)
+  markServed: (id) => request(`/api/orders/${id}/served`, { method: 'PATCH' }),
 };
