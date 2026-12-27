@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ImageIcon, MinusIcon, PlusIcon, SearchIcon, Trash2Icon, UtensilsCrossedIcon } from 'lucide-react';
+import { CheckIcon, ImageIcon, MinusIcon, PlusIcon, SearchIcon, Trash2Icon, UtensilsCrossedIcon } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -35,14 +35,18 @@ export default function MenuGrid({ menu, cart, setCart }) {
     return (
       <Card
         key={m.id}
-        className={cn('cursor-pointer gap-0 overflow-hidden py-0 transition-shadow hover:shadow-md', qty > 0 && 'ring-2 ring-primary')}
+        // In the cart: thin green border + soft green glow and tint (matches the green prices), not a thick white ring
+        className={cn('cursor-pointer gap-0 overflow-hidden py-0 transition-[box-shadow,border-color,background-color] hover:shadow-md',
+          qty > 0 && 'border-status-good bg-status-good/[0.04] shadow-[0_0_0_3px_color-mix(in_oklab,var(--status-good)_18%,transparent)] hover:shadow-[0_0_0_3px_color-mix(in_oklab,var(--status-good)_18%,transparent)]')}
         onClick={() => change(m.id, 1)}
       >
         <div className="relative">
           <ItemPhoto item={m} className="aspect-video" />
           {off > 0 && <Badge variant="destructive" className="absolute top-2 left-2">-{off}%</Badge>}
           {qty > 0 && (
-            <Badge className="absolute top-2 right-2 flex size-7 items-center justify-center rounded-full p-0 text-sm tabular-nums">{qty}</Badge>
+            <Badge className="absolute top-2 right-2 gap-1 rounded-full border-transparent bg-status-good px-2 py-0.5 text-xs font-semibold text-white tabular-nums shadow-sm">
+              <CheckIcon className="size-3" strokeWidth={3} />{qty}
+            </Badge>
           )}
         </div>
         <div className="flex flex-1 flex-col gap-1 p-3">
@@ -54,12 +58,12 @@ export default function MenuGrid({ menu, cart, setCart }) {
           </div>
           <div className="pt-2" onClick={(e) => e.stopPropagation()}>
             {qty > 0 ? (
-              <div className="flex items-center justify-between gap-2">
-                <Button variant="outline" size="icon" className="size-8" aria-label={`Kam karein: ${m.name}`} onClick={() => change(m.id, -1)}>
+              <div className="flex items-center justify-between gap-2 rounded-lg bg-status-good/10 p-0.5">
+                <Button variant="outline" size="icon" className="size-7 bg-background" aria-label={`Kam karein: ${m.name}`} onClick={() => change(m.id, -1)}>
                   <MinusIcon />
                 </Button>
-                <span className="flex-1 text-center text-sm font-medium tabular-nums">{qty}</span>
-                <Button variant="outline" size="icon" className="size-8" aria-label={`Aur add karein: ${m.name}`} onClick={() => change(m.id, 1)}>
+                <span className="flex-1 text-center text-sm font-semibold tabular-nums text-status-good">{qty}</span>
+                <Button variant="outline" size="icon" className="size-7 bg-background" aria-label={`Aur add karein: ${m.name}`} onClick={() => change(m.id, 1)}>
                   <PlusIcon />
                 </Button>
               </div>
