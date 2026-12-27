@@ -231,10 +231,10 @@ app.delete('/api/waiters/:id', requireAdmin, async (req, res) => {
 });
 
 // ---------- Orders ----------
-async function loadOrders(where, params, limit = '') {
+async function loadOrders(where, params, limit = '', order = 'created_at DESC, id DESC') {
   const [orders] = await pool.query(
     `SELECT o.*, (SELECT name FROM waiters w WHERE w.id = o.waiter_id) AS waiter_name
-     FROM orders o ${where} ORDER BY created_at DESC, id DESC ${limit}`,
+     FROM orders o ${where} ORDER BY ${order} ${limit}`,
     params
   );
   if (!orders.length) return [];
@@ -250,9 +250,14 @@ async function loadOrders(where, params, limit = '') {
 // Admin: active orders, or ?history=1 for closed ones
 app.get('/api/orders', requireAdmin, async (req, res) => {
   const where = req.query.history
-    ? "WHERE status IN ('paid','cancelled') AND DATE(created_at) = CURDATE()"
+    // same days as the owner reports (server/reports.js): a paid order counts on the day it was paid,
+    // a cancelled one on the day it was opened, so Today and the Dashboard show the same sale
+    ? `WHERE (status = 'paid' AND DATE(COALESCE(paid_at, created_at)) = CURDATE())
+          OR (status = 'cancelled' AND DATE(created_at) = CURDATE())`
     : `WHERE status IN ${ACTIVE} OR ${PAID_NOT_SERVED}`;
-  res.json(await loadOrders(where, [], req.query.history ? 'LIMIT 200' : ''));
+  res.json(req.query.history
+    ? await loadOrders(where, [], 'LIMIT 200', 'COALESCE(paid_at, created_at) DESC, id DESC') // last paid first
+    : await loadOrders(where, []));
 });
 
 app.get('/api/orders/:id', requireAdmin, async (req, res) => {

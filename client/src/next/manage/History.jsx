@@ -49,7 +49,7 @@ export default function History() {
               {list.map((o) => (
                 <TableRow key={o.id} className={o.status === 'cancelled' ? 'text-muted-foreground' : undefined}>
                   <TableCell className="font-medium">{orderCode(o)}</TableCell>
-                  <TableCell className="tabular-nums">{hhmm(o.created_at)}</TableCell>
+                  <TableCell className="tabular-nums">{hhmm(o.paid_at || o.created_at)}</TableCell>
                   <TableCell>{ORDER_TYPES[o.order_type].label}</TableCell>
                   <TableCell>{o.table_id ? `Table ${o.table_id}` : o.customer_name || '—'}</TableCell>
                   <TableCell>{o.waiter_name || '—'}</TableCell>
