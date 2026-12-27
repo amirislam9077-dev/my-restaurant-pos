@@ -179,9 +179,10 @@ reportsRouter.get('/reports/trends', async (req, res) => {
      AND DATE(${PAID_AT}) BETWEEN ? AND LAST_DAY(?) GROUP BY month`, [startMonth, to]
   );
   // Per item; for scale items the weight is read back from the line label "(1.250 kg)"
+  // (no lookahead: TiDB's regexp does not support (?=), so take "1.250 kg)" and keep the part before the space)
   const [items] = await pool.query(
     `SELECT m.id, m.name, m.sold_by, SUM(oi.qty * oi.price) AS sales, COUNT(*) AS line_count, SUM(oi.qty) AS qty,
-       SUM(CAST(REGEXP_SUBSTR(oi.label, '[0-9]+\\\\.[0-9]+(?= kg\\\\))') AS DECIMAL(10,3))) AS kg
+       SUM(CAST(SUBSTRING_INDEX(REGEXP_SUBSTR(oi.label, '[0-9]+\\\\.[0-9]+ kg\\\\)'), ' ', 1) AS DECIMAL(10,3))) AS kg
      ${base} ${inRange} GROUP BY m.id ORDER BY sales DESC`, [from, to]
   );
 
