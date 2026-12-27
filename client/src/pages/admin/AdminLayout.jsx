@@ -1,9 +1,13 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, lazy, Suspense } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { api, auth } from '../../api';
 import PaymentModal from '../../components/PaymentModal';
 import TodaySale from '../../components/TodaySale';
 import { orderCode } from '../../orderTypes';
+import { isNewDesign } from '../../next/design.js';
+
+// New design: the Chronicle frame (loaded only when the switch is on)
+const PosFrame = lazy(() => import('../../next/PosFrame.jsx'));
 
 // Setup pages, opened from the header's Manage menu
 const MANAGE = [
@@ -107,6 +111,23 @@ export default function AdminLayout() {
   const { pathname } = useLocation();
   const [manageOpen, setManageOpen] = useState(false);
   const [todayOpen, setTodayOpen] = useState(false);
+
+  // New design: same data, payment box and Today Sale; the frame (sidebar + header) replaces the old header and tabs
+  if (isNewDesign()) {
+    const counts = Object.fromEntries(['dine_in', 'takeaway', 'phone', 'online'].map(t => [t, { n: count(t), fresh: newCount(t) > 0 }]));
+    return (
+      <Suspense fallback={null}>
+        <PosFrame counts={counts} onTodaySale={() => setTodayOpen(true)} user={auth.user()} onLogout={logout}>
+          <main className="container">
+            {error && <p className="error no-print">{error}</p>}
+            <Outlet context={{ tables, orders, reload, setStatus, payTable }} />
+            {payModal}
+            {todayOpen && <TodaySale onClose={() => setTodayOpen(false)} />}
+          </main>
+        </PosFrame>
+      </Suspense>
+    );
+  }
 
   // Admin is the site's home page (localhost:5173/)
   return (

@@ -22,6 +22,12 @@ import WaiterReport from './pages/reports/WaiterReport';
 import Expenses from './pages/reports/Expenses';
 import ProfitLoss from './pages/reports/ProfitLoss';
 import { auth } from './api';
+import { isNewDesign } from './next/design.js';
+
+// New design: a page not moved yet keeps its old look inside .legacy-zone (MIGRATION_PLAN.md §3)
+function Zone({ children }) {
+  return isNewDesign() ? <div className="legacy-zone nx-full">{children}</div> : children;
+}
 
 function RequireAuth({ children }) {
   return auth.token() ? children : <Navigate to="/login" replace />;
@@ -52,15 +58,15 @@ export default function App() {
   return (
     <Routes>
       {/* Customer side */}
-      <Route path="/table/:id" element={<CustomerPage><TablePage /></CustomerPage>} />
-      <Route path="/online" element={<OnlineOrder />} />
+      <Route path="/table/:id" element={<Zone><CustomerPage><TablePage /></CustomerPage></Zone>} />
+      <Route path="/online" element={<Zone><OnlineOrder /></Zone>} />
 
       {/* Admin = home page */}
       <Route path="/login" element={
-        <>
+        <Zone>
           <header className="topbar"><span className="brand">🍽️ My Restaurant</span></header>
           <main className="container"><Login /></main>
-        </>
+        </Zone>
       } />
       <Route path="/" element={<RequireAuth><AdminLayout /></RequireAuth>}>
         <Route index element={<DineIn />} />

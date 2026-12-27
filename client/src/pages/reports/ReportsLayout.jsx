@@ -1,6 +1,10 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, lazy, Suspense } from 'react';
 import { NavLink, Outlet, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, auth } from '../../api';
+import { isNewDesign } from '../../next/design.js';
+
+// New design: the Chronicle frame (loaded only when the switch is on)
+const ReportsFrame = lazy(() => import('../../next/ReportsFrame.jsx'));
 
 const ymd = (d) => d.toLocaleDateString('en-CA'); // YYYY-MM-DD, local time
 const shift = (days) => { const d = new Date(); d.setDate(d.getDate() + days); return ymd(d); };
@@ -58,6 +62,36 @@ export default function ReportsLayout() {
 
   const logout = () => { auth.logout(); navigate('/login'); };
 
+  // the page under the filter: same in both designs
+  const body = (
+    <>
+      <p className="rep-range">
+        📅 {from === to ? prettyDate(from) : `${prettyDate(from)} – ${prettyDate(to)}`}
+      </p>
+      {error && <p className="error">{error}</p>}
+      {!report && !error && <p className="muted">Loading...</p>}
+      {/* Empty period (e.g. "Today" before the first sale): say so and offer wider ranges */}
+      {report && !report.summary.orders && !report.summary.expenses && (
+        <div className="hint rep-empty no-print">
+          <span>📭 In tarikhon mein koi sale nahi hui. Pichhli sale dekhne ke liye:</span>
+          {PRESETS.filter(([key]) => ['7days', 'month', 'lastmonth'].includes(key)).map(([key, label, fn]) => (
+            <button key={key} className="btn-outline" onClick={() => setRange(...fn())}>{label}</button>
+          ))}
+        </div>
+      )}
+      {report && <Outlet context={{ report, from, to, reload: load }} />}
+    </>
+  );
+
+  // New design: sidebar + date bar from the Chronicle frame, the report page itself unchanged
+  if (isNewDesign()) return (
+    <Suspense fallback={null}>
+      <ReportsFrame from={from} to={to} presets={PRESETS} active={active} setRange={setRange} user={auth.user()} onLogout={logout}>
+        {body}
+      </ReportsFrame>
+    </Suspense>
+  );
+
   return (
     <div className={`rep-shell ${collapsed ? 'collapsed' : ''}`}>
       <aside className="rep-side no-print">
@@ -102,21 +136,7 @@ export default function ReportsLayout() {
             <button className="btn-outline" onClick={() => window.print()}>🖨️ Print</button>
           </div>
         </div>
-        <p className="rep-range">
-          📅 {from === to ? prettyDate(from) : `${prettyDate(from)} – ${prettyDate(to)}`}
-        </p>
-        {error && <p className="error">{error}</p>}
-        {!report && !error && <p className="muted">Loading...</p>}
-        {/* Empty period (e.g. "Today" before the first sale): say so and offer wider ranges */}
-        {report && !report.summary.orders && !report.summary.expenses && (
-          <div className="hint rep-empty no-print">
-            <span>📭 In tarikhon mein koi sale nahi hui. Pichhli sale dekhne ke liye:</span>
-            {PRESETS.filter(([key]) => ['7days', 'month', 'lastmonth'].includes(key)).map(([key, label, fn]) => (
-              <button key={key} className="btn-outline" onClick={() => setRange(...fn())}>{label}</button>
-            ))}
-          </div>
-        )}
-        {report && <Outlet context={{ report, from, to, reload: load }} />}
+        {body}
       </main>
     </div>
   );
