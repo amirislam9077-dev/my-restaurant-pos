@@ -22,7 +22,7 @@ import { useAppearance } from '@/hooks/use-appearance';
 import { useInitials } from '@/hooks/use-initials';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
-import { ChevronsUpDown, ExternalLink, LogOut, Monitor, Moon, Palette, Sun, UtensilsCrossed, type LucideIcon } from 'lucide-react';
+import { ChevronsUpDown, ExternalLink, LogOut, Moon, Palette, Sun, UtensilsCrossed, type LucideIcon } from 'lucide-react';
 import { Fragment, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
@@ -171,29 +171,17 @@ export function NavUser({ name, onLogout, onOldDesign }: { name: string; onLogou
 }
 
 // ---------- appearance-dropdown.tsx ----------
+// Changed for My Restaurant: one clear button with a label ("Dark mode" / "Light mode") instead of an icon-only menu,
+// one click switches. The label hides on small phones; the icon stays.
 export function AppearanceToggleDropdown() {
     const { appearance, updateAppearance } = useAppearance();
-    const icon = appearance === 'dark' ? <Moon className="h-5 w-5" /> : appearance === 'light' ? <Sun className="h-5 w-5" /> : <Monitor className="h-5 w-5" />;
+    const isDark = appearance === 'dark' || (appearance === 'system' && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const label = isDark ? 'Light mode' : 'Dark mode';
     return (
-        <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-9 w-9 rounded-md">
-                    {icon}
-                    <span className="sr-only">Toggle theme</span>
-                </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => updateAppearance('light')}>
-                    <span className="flex items-center gap-2"><Sun className="h-5 w-5" />Light</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => updateAppearance('dark')}>
-                    <span className="flex items-center gap-2"><Moon className="h-5 w-5" />Dark</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => updateAppearance('system')}>
-                    <span className="flex items-center gap-2"><Monitor className="h-5 w-5" />System</span>
-                </DropdownMenuItem>
-            </DropdownMenuContent>
-        </DropdownMenu>
+        <Button variant="outline" size="sm" className="no-print gap-2" onClick={() => updateAppearance(isDark ? 'light' : 'dark')} title={label} aria-label={label}>
+            {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            <span className="hidden sm:inline">{label}</span>
+        </Button>
     );
 }
 
