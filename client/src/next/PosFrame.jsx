@@ -53,10 +53,10 @@ export default function PosFrame({ counts, onTodaySale, user, onLogout, children
       sub="Orders · POS"
       groups={groups}
       footer={footer}
-      title={titleOf(pathname)}
+      crumbs={[{ title: 'Orders · POS', href: '/' }, ...(titleOf(pathname) ? [{ title: titleOf(pathname) }] : [])]}
       user={user}
       onLogout={onLogout}
-      header={<Button variant="outline" onClick={onTodaySale}><WalletIcon data-icon="inline-start" />Today Sale</Button>}
+      actions={<Button variant="outline" size="sm" onClick={onTodaySale}><WalletIcon />Today Sale</Button>}
     >
       {children}
     </Frame>

@@ -1,11 +1,11 @@
 // PostCSS plugin for the "New design" switch (MIGRATION_PLAN.md §3). Copied from Al Hasan Textiles, pointed at index.css.
 // Touches only two files; every other CSS file (the old src/index.css included) passes through unchanged.
 //
-// 1. src/chronicle/chronicle.css (Tailwind + Chronicle theme): every style rule goes inside
+// 1. src/kasirku/kasirku.css (Tailwind + Kasirku theme): every style rule goes inside
 //    `@scope (body, .nx-island) to (.legacy-zone)`, so the new design never reaches a page that is not moved yet
 //    (.nx-island: a new-design part placed inside an old page, e.g. the report charts).
 //    Rules on :root / html / :host / .dark (the theme's colour variables) stay as they are.
-// 2. src/chronicle/legacy-zone.css (an empty marker file): replaced by a copy of src/index.css inside
+// 2. src/kasirku/legacy-zone.css (an empty marker file): replaced by a copy of src/index.css inside
 //    `@scope (.legacy-zone) to (.nx-island)`, so an old page shown inside the new frame looks exactly as it does today.
 //    Rules whose subject is html / body / :root (page colours, fonts, the Dark / Light variables) are
 //    moved onto the zone itself (`… :where(:scope)`, so specificity stays as it was).
@@ -34,15 +34,15 @@ const isThemeRoot = (sel) => {
   return ROOTISH.test(subject) || /^\.dark$/.test(subject) || /^:root\.dark$|^html\.dark$/.test(subject);
 };
 
-// ---------- 1. Chronicle ----------
-function scopeChronicle(container, postcss) {
+// ---------- 1. New design (Kasirku) ----------
+function scopeNewDesign(container, postcss) {
   const nodes = [...(container.nodes || [])];
   let run = null;
   const flush = () => { run = null; };
   for (const node of nodes) {
     if (node.type === 'atrule') {
       flush();
-      if (RECURSE_AT.has(node.name) && node.nodes) scopeChronicle(node, postcss);
+      if (RECURSE_AT.has(node.name) && node.nodes) scopeNewDesign(node, postcss);
       continue;
     }
     if (node.type !== 'rule') { continue; }
@@ -137,8 +137,8 @@ export default function scopeCss() {
     postcssPlugin: 'hotel-scope-css',
     Once(root, { result, postcss }) {
       const file = String(root.source?.input?.file || result.opts.from || '').replace(/\\/g, '/').replace(/\?.*$/, '');
-      if (file.endsWith('/src/chronicle/chronicle.css')) scopeChronicle(root, postcss);
-      else if (file.endsWith('/src/chronicle/legacy-zone.css')) legacyZone(root, postcss, result, file);
+      if (file.endsWith('/src/kasirku/kasirku.css')) scopeNewDesign(root, postcss);
+      else if (file.endsWith('/src/kasirku/legacy-zone.css')) legacyZone(root, postcss, result, file);
     },
   };
 }

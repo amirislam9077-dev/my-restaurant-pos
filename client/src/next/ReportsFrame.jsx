@@ -43,16 +43,16 @@ export default function ReportsFrame({ from, to, presets, active, setRange, user
         ))}
       </div>
       <div className="ms-auto flex flex-wrap items-center gap-2">
-        <Input type="date" className="h-8 w-[9.5rem] num" value={from} max={to} onChange={(e) => e.target.value && setRange(e.target.value, to)} aria-label="From" />
+        <Input type="date" className="h-8 w-[9.5rem] tabular-nums" value={from} max={to} onChange={(e) => e.target.value && setRange(e.target.value, to)} aria-label="From" />
         <span className="text-sm text-muted-foreground">to</span>
-        <Input type="date" className="h-8 w-[9.5rem] num" value={to} min={from} onChange={(e) => e.target.value && setRange(from, e.target.value)} aria-label="To" />
-        <Button size="sm" variant="outline" onClick={() => window.print()}><PrinterIcon data-icon="inline-start" />Print</Button>
+        <Input type="date" className="h-8 w-[9.5rem] tabular-nums" value={to} min={from} onChange={(e) => e.target.value && setRange(from, e.target.value)} aria-label="To" />
+        <Button size="sm" variant="outline" onClick={() => window.print()}><PrinterIcon />Print</Button>
       </div>
     </div>
   );
 
   return (
-    <Frame sub="Owner Reports" groups={groups} footer={footer} title={title} top={top} user={user} onLogout={onLogout} zoneClass="nx-rep">
+    <Frame sub="Owner Reports" groups={groups} footer={footer} crumbs={[{ title: 'Owner Reports', href: `/admin${q}` }, { title }]} top={top} user={user} onLogout={onLogout} zoneClass="nx-rep">
       <div className="rep-body">{children}</div>
     </Frame>
   );

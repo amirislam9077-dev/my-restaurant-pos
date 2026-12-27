@@ -3,7 +3,7 @@ import { NavLink, Outlet, useNavigate, useSearchParams } from 'react-router-dom'
 import { api, auth } from '../../api';
 import { isNewDesign } from '../../next/design.js';
 
-// New design: the Chronicle frame (loaded only when the switch is on)
+// New design: the Kasirku frame (loaded only when the switch is on)
 const ReportsFrame = lazy(() => import('../../next/ReportsFrame.jsx'));
 
 const ymd = (d) => d.toLocaleDateString('en-CA'); // YYYY-MM-DD, local time
@@ -83,7 +83,7 @@ export default function ReportsLayout() {
     </>
   );
 
-  // New design: sidebar + date bar from the Chronicle frame, the report page itself unchanged
+  // New design: sidebar + date bar from the Kasirku frame, the report page itself unchanged
   if (isNewDesign()) return (
     <Suspense fallback={null}>
       <ReportsFrame from={from} to={to} presets={PRESETS} active={active} setRange={setRange} user={auth.user()} onLogout={logout}>

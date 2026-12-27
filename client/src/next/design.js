@@ -1,5 +1,5 @@
 // "New design" switch (on by default, owner's choice 27-Dec-2026). Off = the app exactly as before.
-// On = the Chronicle frame, with the old pages inside a .legacy-zone box (their CSS copied into @scope there).
+// On = the Kasirku frame, with the old pages inside a .legacy-zone box (their CSS copied into @scope there).
 const KEY = 'uiDesign';
 let active = false;
 

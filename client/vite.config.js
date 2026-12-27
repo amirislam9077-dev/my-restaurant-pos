@@ -5,11 +5,11 @@ import { fileURLToPath } from 'node:url';
 import scopeCss from './scripts/scope-css.js';
 
 export default defineConfig({
-  // tailwindcss: only for src/chronicle/chronicle.css (the "New design" switch) — the old index.css has no Tailwind in it
+  // tailwindcss: only for src/kasirku/kasirku.css (the "New design" switch) — the old index.css has no Tailwind in it
   plugins: [react(), tailwindcss()],
   resolve: {
-    // Chronicle's files import each other as "@/components/ui/…", "@/kit/…" (brief 2.4)
-    alias: { '@': fileURLToPath(new URL('./src/chronicle', import.meta.url)) },
+    // Kasirku's files import each other as "@/components/ui/…", "@/lib/utils", "@/hooks/…"
+    alias: { '@': fileURLToPath(new URL('./src/kasirku', import.meta.url)) },
   },
   // keeps the new design off the old pages and the old styles off the new parts (MIGRATION_PLAN.md §3)
   css: { postcss: { plugins: [scopeCss()] } },

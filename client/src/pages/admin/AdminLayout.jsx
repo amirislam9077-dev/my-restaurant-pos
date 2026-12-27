@@ -6,7 +6,7 @@ import TodaySale from '../../components/TodaySale';
 import { orderCode } from '../../orderTypes';
 import { isNewDesign } from '../../next/design.js';
 
-// New design: the Chronicle frame (loaded only when the switch is on)
+// New design: the Kasirku frame (loaded only when the switch is on)
 const PosFrame = lazy(() => import('../../next/PosFrame.jsx'));
 
 // Setup pages, opened from the header's Manage menu

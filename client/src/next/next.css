@@ -14,7 +14,7 @@ body.new-ui { margin: 0; }
 /* old modals / sheets opened from the new frame (payment box, Today Sale) */
 .legacy-zone.nx-embed { display: contents; }
 
-/* a new-design part inside an old page: Chronicle's styles apply again inside it (scripts/scope-css.js) */
+/* a new-design part inside an old page: Kasirku's styles apply again inside it (scripts/scope-css.js) */
 .legacy-zone .nx-island { background: transparent; }
 
 /* Print in the new design: only the page, as in the old design (no sidebar, no header, no frame) */
