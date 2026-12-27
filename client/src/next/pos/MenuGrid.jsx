@@ -91,7 +91,7 @@ export default function MenuGrid({ menu, cart, setCart }) {
       </div>
 
       {/* Category filter: one tap per category (Kasirku uses a Select; buttons are quicker at a counter) */}
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {categories.map((c) => (
           <Button key={c} size="sm" variant={category === c ? 'default' : 'outline'} className="shrink-0" onClick={() => setCategory(c)}>
             {c}

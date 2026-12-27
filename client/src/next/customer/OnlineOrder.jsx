@@ -118,7 +118,7 @@ function Site({ count, onLeave, children }) {
           <Link to="/" className="ml-auto flex items-center gap-1.5 font-medium text-foreground hover:underline md:hidden"><LayoutDashboardIcon className="size-3.5" />Admin</Link>
         </div>
       </div>
-      <CustomerHeader name="CFC" sub="Finger lickin' good" count={count} onLogo={() => go('top')} onCart={() => go('cart')}>
+      <CustomerHeader name="CFC" sub="Finger lickin' good" count={count} onLogo={() => go('top')} onCart={() => go(count ? 'cart' : 'menu')}>
         <nav className="hidden items-center gap-1 md:flex">
           <Button variant="ghost" onClick={() => go('top')}>Home</Button>
           <Button variant="ghost" onClick={() => go('menu')}>Menu</Button>
@@ -185,10 +185,12 @@ export default function OnlineOrder() {
             <p className="text-muted-foreground">From crispy chicken to refreshing drinks — there's something for everyone</p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
+          {/* the Order Summary comes in on the right only once something is in the cart; until then the menu uses the full width */}
+          <div className={cn('grid grid-cols-1 gap-6 lg:items-start', pieces > 0 && 'lg:grid-cols-[minmax(0,1fr)_400px]')}>
             <MenuGrid menu={menu} cart={cart} setCart={setCart} />
 
-            <Card id="cart" className="scroll-mt-20 gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100svh-6rem)] lg:overflow-y-auto">
+            {pieces > 0 && (
+            <Card id="cart" className="scroll-mt-20 gap-4 animate-in fade-in slide-in-from-right-4 duration-300 lg:sticky lg:top-20 lg:max-h-[calc(100svh-6rem)] lg:overflow-y-auto lg:[scrollbar-width:thin]">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2"><ReceiptTextIcon className="size-5" />Order Summary</CardTitle>
                 <CardDescription>{lines.length} items · {pieces} pcs</CardDescription>
@@ -261,6 +263,7 @@ export default function OnlineOrder() {
                 </form>
               </CardContent>
             </Card>
+            )}
           </div>
         </section>
       </div>

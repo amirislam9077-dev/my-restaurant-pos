@@ -1,5 +1,7 @@
 /* App-wide rules on top of Kasirku's theme (kasirku/kasirku.css) */
 body { margin: 0; }
+/* native scrollbars, date pickers and form controls follow Dark mode */
+.dark { color-scheme: dark; }
 
 /* Print: only the page (no sidebar, no header, no frame); .no-print hides buttons and filters */
 @media print {
