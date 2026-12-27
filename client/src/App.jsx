@@ -42,12 +42,9 @@ const NxScaleReport = lazy(() => import('./next/reports/ScaleReport.jsx'));
 const NxWaiterReport = lazy(() => import('./next/reports/WaiterReport.jsx'));
 const NxExpenses = lazy(() => import('./next/reports/Expenses.jsx'));
 const NxProfitLoss = lazy(() => import('./next/reports/ProfitLoss.jsx'));
+const NxTablePage = lazy(() => import('./next/customer/TablePage.jsx'));
+const NxOnlineOrder = lazy(() => import('./next/customer/OnlineOrder.jsx'));
 const pick = (oldPage, newPage) => (isNewDesign() ? newPage : oldPage);
-
-// New design: a page not moved yet keeps its old look inside .legacy-zone (MIGRATION_PLAN.md §3)
-function Zone({ children }) {
-  return isNewDesign() ? <div className="legacy-zone nx-full">{children}</div> : children;
-}
 
 function RequireAuth({ children }) {
   return auth.token() ? children : <Navigate to="/login" replace />;
@@ -78,8 +75,8 @@ export default function App() {
   return (
     <Routes>
       {/* Customer side */}
-      <Route path="/table/:id" element={<Zone><CustomerPage><TablePage /></CustomerPage></Zone>} />
-      <Route path="/online" element={<Zone><OnlineOrder /></Zone>} />
+      <Route path="/table/:id" element={pick(<CustomerPage><TablePage /></CustomerPage>, <Suspense fallback={null}><NxTablePage /></Suspense>)} />
+      <Route path="/online" element={pick(<OnlineOrder />, <Suspense fallback={null}><NxOnlineOrder /></Suspense>)} />
 
       {/* Admin = home page */}
       <Route path="/login" element={pick(

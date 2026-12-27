@@ -3,9 +3,9 @@ import { api } from '../api';
 import MenuPicker, { CartBar, cartToItems } from '../components/MenuPicker';
 import { statusText, money, orderCode } from '../orderTypes';
 
-const DELIVERY_FEE = 150;
-const CITIES = ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Hyderabad', 'Peshawar', 'Other'];
-const PAYMENTS = [
+export const DELIVERY_FEE = 150;
+export const CITIES = ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Hyderabad', 'Peshawar', 'Other'];
+export const PAYMENTS = [
   ['Cash on Delivery', '💵'],
   ['Debit / Credit Card', '💳'],
   ['JazzCash / Easypaisa', '📱'],
@@ -16,7 +16,8 @@ const EMPTY = {
 };
 
 // Customer website order, CFC-style checkout: Home Delivery / Takeaway, address, payment
-export default function OnlineOrder() {
+// Logic shared with the new design (next/customer/OnlineOrder.jsx)
+export function useOnlineOrder() {
   const [menu, setMenu] = useState([]);
   const [cart, setCart] = useState({});
   const [orderType, setOrderType] = useState('Home Delivery');
@@ -56,7 +57,7 @@ export default function OnlineOrder() {
   };
 
   const placeOrder = async (e) => {
-    e.preventDefault();
+    e?.preventDefault();
     const problem = missing();
     if (problem) return setMsg('⚠️ ' + problem);
     setBusy(true);
@@ -95,6 +96,12 @@ export default function OnlineOrder() {
       setBusy(false);
     }
   };
+
+  return { menu, cart, setCart, orderType, setOrderType, payment, setPayment, form, set, msg, busy, done, setDone, tracked, delivery, lines, subtotal, fee, pieces, placeOrder };
+}
+
+export default function OnlineOrder() {
+  const { menu, cart, setCart, orderType, setOrderType, payment, setPayment, form, set, msg, busy, done, setDone, tracked, delivery, lines, subtotal, fee, pieces, placeOrder } = useOnlineOrder();
 
   if (done) {
     return (
@@ -197,7 +204,7 @@ export default function OnlineOrder() {
 const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
 
-const SLIDES = [
+export const SLIDES = [
   { img: '/uploads/cfc/hero1.jpg', tag: 'NEW ARRIVAL', title: 'Zinger Stacker', red: 'Double the Crunch', text: 'Two legendary Zinger fillets stacked with crunchy slaw & special sauce' },
   { img: '/uploads/cfc/hero2.jpg', tag: 'HOT DEALS', title: 'Family Feast', red: 'Feed the Family', text: '8 pieces of original recipe chicken + 4 sides + 4 drinks' },
   { img: '/uploads/cfc/hero3.jpg', tag: 'CLASSIC TASTE', title: 'Original Recipe', red: '11 Herbs & Spices', text: "The legendary recipe that started it all — crispy, juicy, finger lickin' good" },
