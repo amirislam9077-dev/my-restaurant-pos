@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useOutletContext } from 'react-router-dom';
-import { ClipboardListIcon, HandPlatterIcon, HourglassIcon } from 'lucide-react';
+import { HandPlatterIcon, HourglassIcon } from 'lucide-react';
 
 import { ORDER_TYPES, newestOrderId, paidNotServed } from '../../orderTypes';
 import OrderCard from './OrderCard.jsx';
 import OrderComposer from './OrderComposer.jsx';
-import { Empty, PageHeading, SectionTitle } from './parts.jsx';
+import { PageHeading, SectionTitle } from './parts.jsx';
 
 // Takeaway (counter) and Phone orders in the new design; same lists and rules as pages/admin/CounterOrders.jsx
 export default function CounterOrders({ type }) {
@@ -32,12 +32,7 @@ export default function CounterOrders({ type }) {
 
   return (
     <>
-      <OrderComposer type={type} reorderFrom={reorderFrom} onSaved={reload} heading={(
-        <PageHeading
-          title={`New ${info.label} order`}
-          sub={type === 'takeaway' ? 'Counter par order lein aur wahin payment receive karein' : 'Phone par order lein: customer ka naam aur phone zaroori hai'}
-        />
-      )} />
+      {/* Current orders first (owner: they should be at the top, not under the menu), then the new order form */}
 
       {type === 'takeaway' ? (
         <>
@@ -55,13 +50,18 @@ export default function CounterOrders({ type }) {
             </section>
           )}
         </>
-      ) : (
+      ) : list.length > 0 && (
         <section className="flex flex-col gap-4">
           <SectionTitle count={list.length}>Active {info.label} orders</SectionTitle>
-          {!list.length && <Empty icon={ClipboardListIcon} title="Koi active order nahi" />}
           {cards(list)}
         </section>
       )}
+      <OrderComposer type={type} reorderFrom={reorderFrom} onSaved={reload} heading={(
+        <PageHeading
+          title={`New ${info.label} order`}
+          sub={type === 'takeaway' ? 'Counter par order lein aur wahin payment receive karein' : 'Phone par order lein: customer ka naam aur phone zaroori hai'}
+        />
+      )} />
     </>
   );
 }
