@@ -35,16 +35,16 @@ export default function MenuGrid({ menu, cart, setCart }) {
     return (
       <Card
         key={m.id}
-        // In the cart: thin green border + soft green glow and tint (matches the green prices), not a thick white ring
+        // In the cart: crisp blue border (brand colour) and a faint blue tint, no glow
         className={cn('cursor-pointer gap-0 overflow-hidden py-0 transition-[box-shadow,border-color,background-color] hover:shadow-md',
-          qty > 0 && 'border-status-good bg-status-good/[0.04] shadow-[0_0_0_3px_color-mix(in_oklab,var(--status-good)_18%,transparent)] hover:shadow-[0_0_0_3px_color-mix(in_oklab,var(--status-good)_18%,transparent)]')}
+          qty > 0 && 'border-primary ring-1 ring-primary bg-primary/[0.04]')}
         onClick={() => change(m.id, 1)}
       >
         <div className="relative">
           <ItemPhoto item={m} className="aspect-video" />
           {off > 0 && <Badge variant="destructive" className="absolute top-2 left-2">-{off}%</Badge>}
           {qty > 0 && (
-            <Badge className="absolute top-2 right-2 gap-1 rounded-full border-transparent bg-status-good px-2 py-0.5 text-xs font-semibold text-white tabular-nums shadow-sm">
+            <Badge className="absolute top-2 right-2 gap-1 rounded-full border-transparent bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground tabular-nums shadow-sm">
               <CheckIcon className="size-3" strokeWidth={3} />{qty}
             </Badge>
           )}
@@ -58,11 +58,11 @@ export default function MenuGrid({ menu, cart, setCart }) {
           </div>
           <div className="pt-2" onClick={(e) => e.stopPropagation()}>
             {qty > 0 ? (
-              <div className="flex items-center justify-between gap-2 rounded-lg bg-status-good/10 p-0.5">
+              <div className="flex items-center justify-between gap-2 rounded-lg bg-primary/10 p-0.5">
                 <Button variant="outline" size="icon" className="size-7 bg-background" aria-label={`Kam karein: ${m.name}`} onClick={() => change(m.id, -1)}>
                   <MinusIcon />
                 </Button>
-                <span className="flex-1 text-center text-sm font-semibold tabular-nums text-status-good">{qty}</span>
+                <span className="flex-1 text-center text-sm font-semibold tabular-nums text-primary">{qty}</span>
                 <Button variant="outline" size="icon" className="size-7 bg-background" aria-label={`Aur add karein: ${m.name}`} onClick={() => change(m.id, 1)}>
                   <PlusIcon />
                 </Button>
