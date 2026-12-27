@@ -27,7 +27,7 @@ export default function ProfitLoss() {
     <>
       <PageHeading title="Profit & Loss" sub="Sales minus expenses" />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard title="Sales" icon={BanknoteIcon} value={rs(s.sales)} />
         <StatCard title="Expenses" icon={ReceiptTextIcon} value={rs(s.expenses)} />
         <StatCard title="Net" icon={TrendingUpIcon} value={<ProfitValue value={s.profit} />} sub={s.sales ? `Margin ${pct(s.profit, s.sales)}%` : ''} />

@@ -36,7 +36,7 @@ export default function Expenses() {
     <>
       <PageHeading title="Expenses" sub="Kharche likhein: groceries, salary, bill, rent…" />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
         <StatCard title="Total Expenses" icon={ReceiptTextIcon} value={rs(total)} sub={`${list.length} entries`} />
         <StatCard title="Biggest expense" icon={PackageIcon} value={cats[0] ? rs(cats[0].amount) : '-'} sub={cats[0]?.category || ''} />
         <StatCard title="Sales (same period)" icon={BanknoteIcon} value={rs(report.summary.sales)} />

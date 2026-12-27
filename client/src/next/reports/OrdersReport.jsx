@@ -42,7 +42,7 @@ export default function OrdersReport() {
       {!data && !error && <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2Icon className="size-4 animate-spin" />Loading...</p>}
       {data && (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <StatCard title={`${label} sales`} icon={BanknoteIcon} value={rs(sales)} sub={`${pct(sales, report.summary.sales)}% of total sales`} />
             <StatCard title="Paid orders" icon={ReceiptIcon} value={orders.length} />
             <StatCard title="Avg. order" icon={CalculatorIcon} value={rs(orders.length ? sales / orders.length : 0)} />

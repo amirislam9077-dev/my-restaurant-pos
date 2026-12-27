@@ -17,7 +17,7 @@ export default function WaiterReport() {
     <>
       <PageHeading title="Waiters" sub="Only paid Dine-In orders are counted" />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard title="Active waiters" icon={UserCheckIcon} value={`${working.length} / ${waiters.length}`} />
         <StatCard title="Waiter orders" icon={UtensilsIcon} value={working.reduce((t, w) => t + w.orders, 0)} />
         <StatCard title="Waiter sales" icon={BanknoteIcon} value={rs(totalSales)} />

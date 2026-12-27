@@ -61,7 +61,7 @@ export default function ScaleReport() {
       {!data && !error && <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2Icon className="size-4 animate-spin" />Loading...</p>}
       {data && (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
             <StatCard title="Sale (chuni tarikhein)" icon={BanknoteIcon} value={rs(sum.total)} sub={`${orders} orders · ${activeDays} din`} />
             <StatCard title="Avg. per din" icon={TrendingUpIcon} value={rs(activeDays ? sum.total / activeDays : 0)} sub="sirf jin din sale hui" />
             <StatCard title="Is mahine" icon={CalendarRangeIcon} value={rs(thisMonth?.sales || 0)} sub={thisMonth ? monthLabel(thisMonth.month) : ''} />

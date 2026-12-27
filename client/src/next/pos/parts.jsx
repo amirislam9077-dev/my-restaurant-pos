@@ -66,14 +66,14 @@ export function Empty({ icon: Icon, title, sub }) {
 export function StatCard({ title, value, sub, icon: Icon, tone }) {
   const toneClass = { good: 'text-status-good', warning: 'text-status-warning', critical: 'text-status-critical' }[tone] || '';
   return (
-    <Card className="gap-2 py-4">
-      <CardHeader className="flex flex-row items-center justify-between px-4">
-        <CardDescription className="text-sm font-medium">{title}</CardDescription>
-        {Icon && <Icon className={cn('size-4 text-muted-foreground', toneClass)} />}
+    <Card className="min-w-0 gap-1 py-3">
+      <CardHeader className="flex flex-row items-center justify-between gap-2 px-3.5">
+        <CardDescription className="truncate text-xs font-medium">{title}</CardDescription>
+        {Icon && <Icon className={cn('size-3.5 shrink-0 text-muted-foreground', toneClass)} />}
       </CardHeader>
-      <CardContent className="px-4">
-        <CardTitle className={cn('text-2xl font-bold tabular-nums', toneClass)}>{value}</CardTitle>
-        {sub && <p className="mt-1 text-xs text-muted-foreground">{sub}</p>}
+      <CardContent className="px-3.5">
+        <CardTitle className={cn('text-lg font-bold tabular-nums sm:text-xl', toneClass)}>{value}</CardTitle>
+        {sub && <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">{sub}</p>}
       </CardContent>
     </Card>
   );

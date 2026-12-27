@@ -22,7 +22,7 @@ export default function Dashboard() {
     <>
       <PageHeading title="Dashboard" sub="Sales, expenses and profit for the selected dates" />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
         <StatCard title="Total Sales" icon={BanknoteIcon} value={rs(s.sales)} sub={`${s.orders} paid orders`} />
         <StatCard title="Total Expenses" icon={ReceiptTextIcon} value={rs(s.expenses)}
           sub={<Link to={`/admin/expenses${q}`} className="no-print underline-offset-4 hover:underline">Add expense →</Link>} />

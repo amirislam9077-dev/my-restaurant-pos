@@ -19,7 +19,7 @@ export default function SalesReport() {
     <>
       <PageHeading title="Sales" sub="Paid sales by day, order type, category, hour and item" />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard title="Total Sales" icon={BanknoteIcon} value={rs(s.sales)} />
         <StatCard title="Paid orders" icon={ReceiptIcon} value={s.orders} />
         <StatCard title="Avg. order" icon={CalculatorIcon} value={rs(s.avgOrder)} />

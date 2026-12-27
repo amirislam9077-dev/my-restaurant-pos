@@ -57,9 +57,15 @@ export function Share({ value, max, pct }) {
 // Profit or loss in words with an arrow (never colour alone)
 export function ProfitValue({ value, className }) {
   if (!value) return <span className={cn('text-muted-foreground tabular-nums', className)}>{rs(0)}</span>;
-  return value > 0
-    ? <span className={cn('inline-flex items-center gap-1 tabular-nums', className)}><TrendingUpIcon className="size-4" style={{ color: COLORS.profit }} />Profit {rs(value)}</span>
-    : <span className={cn('inline-flex items-center gap-1 tabular-nums', className)}><TrendingDownIcon className="size-4" style={{ color: COLORS.loss }} />Loss {rs(-value)}</span>;
+  const up = value > 0;
+  const Icon = up ? TrendingUpIcon : TrendingDownIcon;
+  // icon + word stay together; the amount may go to the next line in a narrow box
+  return (
+    <span className={cn('inline-flex flex-wrap items-center gap-x-1 tabular-nums', className)}>
+      <span className="inline-flex items-center gap-1 whitespace-nowrap"><Icon className="size-4" style={{ color: up ? COLORS.profit : COLORS.loss }} />{up ? 'Profit' : 'Loss'}</span>
+      <span className="whitespace-nowrap">{rs(Math.abs(value))}</span>
+    </span>
+  );
 }
 
 // Short money for chart axes: Rs 12.5K, Rs 1.2M
