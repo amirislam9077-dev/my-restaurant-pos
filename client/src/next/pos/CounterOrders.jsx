@@ -32,11 +32,12 @@ export default function CounterOrders({ type }) {
 
   return (
     <>
-      <PageHeading
-        title={`New ${info.label} order`}
-        sub={type === 'takeaway' ? 'Counter par order lein aur wahin payment receive karein' : 'Phone par order lein: customer ka naam aur phone zaroori hai'}
-      />
-      <OrderComposer type={type} reorderFrom={reorderFrom} onSaved={reload} />
+      <OrderComposer type={type} reorderFrom={reorderFrom} onSaved={reload} heading={(
+        <PageHeading
+          title={`New ${info.label} order`}
+          sub={type === 'takeaway' ? 'Counter par order lein aur wahin payment receive karein' : 'Phone par order lein: customer ka naam aur phone zaroori hai'}
+        />
+      )} />
 
       {type === 'takeaway' ? (
         <>

@@ -48,7 +48,8 @@ export function NotifyLinks({ notify }) {
 // The new-design "new order" box: Kasirku's menu cards on the left, its cart + customer information cards on the
 // right (pages/admin/orders/index.tsx "Create Order" dialog), a bottom bar + sheet on phones.
 // All saving, payment and print rules come from useOrderComposer, shared with the old components/OrderComposer.jsx.
-export default function OrderComposer({ type, tableId, defaultWaiterId, reorderFrom, onSaved }) {
+// heading: the page title, put above the menu only, so the cart column starts at the top of the page
+export default function OrderComposer({ type, tableId, defaultWaiterId, reorderFrom, onSaved, heading }) {
   const c = useOrderComposer({ type, tableId, defaultWaiterId, reorderFrom, onSaved });
   const { menu, cart, setCart, form, set, msg, isDineIn, isCounter, saving, itemCount, cartTotal } = c;
   const [paySnap, setPaySnap] = useState(null); // total + lines frozen when the payment box opens (the cart empties on save)
@@ -125,13 +126,16 @@ export default function OrderComposer({ type, tableId, defaultWaiterId, reorderF
           value={form.customer_name}
           onChange={set('customer_name')}
         />
-        <Input type="tel" inputMode="tel" placeholder={type === 'phone' ? 'Phone / WhatsApp *' : 'Phone / WhatsApp (optional)'} value={form.customer_phone} onChange={set('customer_phone')} />
-        <Input type="email" inputMode="email" placeholder="Email (optional)" value={form.customer_email} onChange={set('customer_email')} />
+        {/* side by side to keep the cart column short (no scrolling at the counter) */}
+        <div className="grid grid-cols-2 gap-2">
+          <Input type="tel" inputMode="tel" aria-label="Phone / WhatsApp" title="Phone / WhatsApp" placeholder={type === 'phone' ? 'Phone *' : 'Phone / WhatsApp'} value={form.customer_phone} onChange={set('customer_phone')} />
+          <Input type="email" inputMode="email" aria-label="Email (optional)" title="Email (optional)" placeholder="Email (optional)" value={form.customer_email} onChange={set('customer_email')} />
+        </div>
       </div>
       {type === 'phone' && (
         <Textarea placeholder="Delivery address (khaali = customer khud lene aayega)" value={form.address} onChange={set('address')} className="min-h-16" />
       )}
-      <Textarea placeholder={isDineIn ? 'Note (e.g. kam mirch)' : 'Note'} value={form.note} onChange={set('note')} className="min-h-16" />
+      <Textarea placeholder={isDineIn ? 'Note (e.g. kam mirch)' : 'Note'} value={form.note} onChange={set('note')} rows={2} className="min-h-12" />
     </div>
   );
 
@@ -153,7 +157,10 @@ export default function OrderComposer({ type, tableId, defaultWaiterId, reorderF
   return (
     <>
       <div id="composer" className="grid scroll-mt-4 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <MenuGrid menu={menu} cart={cart} setCart={setCart} />
+        <div className="flex min-w-0 flex-col gap-6">
+          {heading}
+          <MenuGrid menu={menu} cart={cart} setCart={setCart} />
+        </div>
 
         {/* Stays in view while the menu scrolls (taller than the screen: scrolls inside) */}
         <div id="cart" className="flex scroll-mt-4 flex-col gap-4 lg:sticky lg:top-4 lg:max-h-[calc(100svh-2rem)] lg:self-start lg:overflow-y-auto lg:pb-1">
