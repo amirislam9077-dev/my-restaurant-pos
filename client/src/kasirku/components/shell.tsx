@@ -192,16 +192,16 @@ export function Breadcrumbs({ breadcrumbs }: { breadcrumbs: Crumb[] }) {
                     const isLast = index === breadcrumbs.length - 1;
                     return (
                         <Fragment key={index}>
-                            <BreadcrumbItem>
+                            <BreadcrumbItem className={isLast ? 'min-w-0' : 'hidden md:inline-flex'}>
                                 {isLast || !item.href ? (
-                                    <BreadcrumbPage>{item.title}</BreadcrumbPage>
+                                    <BreadcrumbPage className="truncate">{item.title}</BreadcrumbPage>
                                 ) : (
                                     <BreadcrumbLink asChild>
                                         <Link to={item.href}>{item.title}</Link>
                                     </BreadcrumbLink>
                                 )}
                             </BreadcrumbItem>
-                            {!isLast && <BreadcrumbSeparator />}
+                            {!isLast && <BreadcrumbSeparator className="hidden md:block" />}
                         </Fragment>
                     );
                 })}

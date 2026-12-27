@@ -79,7 +79,7 @@ export default function MenuManager() {
         <span className="text-sm text-muted-foreground sm:ml-auto">{shown.length} items</span>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-4">
         {shown.map((i) => (
           <Card key={i.id} className={cn('gap-0 overflow-hidden py-0', !i.available && 'opacity-60')}>
             <div className="relative">
@@ -89,10 +89,10 @@ export default function MenuManager() {
                 <Badge variant="destructive" className="absolute top-2 right-2">-{Math.round((1 - i.price / i.old_price) * 100)}%</Badge>
               )}
             </div>
-            <CardHeader className="gap-2 px-4 pt-4 pb-2">
-              <CardTitle className="text-base leading-snug">{i.name}</CardTitle>
-              <div className="flex items-center justify-between gap-2">
-                <Badge variant="secondary" className="max-w-[60%] truncate">{i.category}</Badge>
+            <CardHeader className="gap-1.5 px-3 pt-3 pb-2 sm:gap-2 sm:px-4 sm:pt-4">
+              <CardTitle className="text-sm leading-snug sm:text-base">{i.name}</CardTitle>
+              <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+                <Badge variant="secondary" className="max-w-full truncate sm:max-w-[60%]">{i.category}</Badge>
                 <span className="font-semibold text-status-good tabular-nums">
                   {money(i.price)}
                   {i.old_price > i.price && <s className="ml-1.5 text-xs font-normal text-muted-foreground">{money(i.old_price)}</s>}
@@ -100,9 +100,10 @@ export default function MenuManager() {
               </div>
               {i.description && <p className="line-clamp-2 text-xs text-muted-foreground">{i.description}</p>}
             </CardHeader>
-            <CardContent className="mt-auto flex gap-2 px-4 pb-4">
-              <Button variant="outline" size="sm" className="flex-1" onClick={() => openEdit(i)}><EditIcon />Edit</Button>
-              <Button variant="destructive" size="sm" className="flex-1" onClick={() => setDeleting(i)}><TrashIcon />Delete</Button>
+            <CardContent className="mt-auto flex gap-1.5 px-3 pb-3 sm:gap-2 sm:px-4 sm:pb-4">
+              <Button variant="outline" size="sm" className="flex-1" onClick={() => openEdit(i)} aria-label={`Edit ${i.name}`}><EditIcon />Edit</Button>
+              {/* phones: the red trash button alone (no room for the word) */}
+              <Button variant="destructive" size="sm" className="w-8 shrink-0 px-0 sm:w-auto sm:flex-1 sm:px-3" onClick={() => setDeleting(i)} aria-label={`Delete ${i.name}`}><TrashIcon /><span className="hidden sm:inline">Delete</span></Button>
             </CardContent>
           </Card>
         ))}

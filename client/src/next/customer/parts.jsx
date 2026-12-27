@@ -104,7 +104,7 @@ export function CartLines({ menu, cart, setCart, empty = 'Menu se items add kare
 export function MobileCartBar({ count, total, label = 'Cart dekhein', targetId = 'cart' }) {
   if (!count) return null;
   return (
-    <div className="no-print fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-3 backdrop-blur lg:hidden">
+    <div className="no-print fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
       <Button className="h-12 w-full justify-between text-base" onClick={() => scrollToId(targetId)}>
         <span className="flex items-center gap-2"><ShoppingCartIcon />{count} items · <span className="tabular-nums">{money(total)}</span></span>
         <span>{label} →</span>

@@ -266,7 +266,7 @@ export default function OrderComposer({ type, tableId, defaultWaiterId, reorderF
 
       {/* Phones: a bar at the bottom with the details sheet, the cart total and save / pay */}
       <div className="h-20 lg:hidden" aria-hidden />
-      <div className="no-print fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t bg-background/95 p-3 backdrop-blur lg:hidden">
+      <div className="no-print fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <Button variant="outline" className={cn('h-12 max-w-[35%] flex-col gap-0 px-3', msg && !c.sheetOpen && 'border-destructive text-destructive')} onClick={() => c.setSheetOpen(true)}>
           {isDineIn ? <ChefHatIcon /> : <UserIcon />}
           <span className="w-full truncate text-xs">{c.detailsLabel}</span>

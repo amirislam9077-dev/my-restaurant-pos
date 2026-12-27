@@ -7,6 +7,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 
 import Frame from './Frame.jsx';
 
@@ -36,18 +37,19 @@ export default function ReportsFrame({ from, to, presets, active, setRange, user
 
   const top = (
     <div className="no-print flex flex-wrap items-center gap-2 border-b bg-background px-4 py-2.5 md:px-6">
-      <div className="flex flex-wrap gap-1">
+      {/* phones: the quick ranges stay on one line and scroll sideways */}
+      <div className="-mx-1 flex w-full gap-1 overflow-x-auto px-1 [scrollbar-width:none] sm:mx-0 sm:w-auto sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
         {presets.map(([key, label, fn]) => (
-          <Button key={key} size="sm" variant={active === key ? 'secondary' : 'ghost'} className={active === key ? 'font-semibold' : ''} onClick={() => setRange(...fn())}>
+          <Button key={key} size="sm" variant={active === key ? 'secondary' : 'ghost'} className={cn('shrink-0', active === key && 'font-semibold')} onClick={() => setRange(...fn())}>
             {label}
           </Button>
         ))}
       </div>
-      <div className="ms-auto flex flex-wrap items-center gap-2">
-        <Input type="date" className="h-8 w-[9.5rem] tabular-nums" value={from} max={to} onChange={(e) => e.target.value && setRange(e.target.value, to)} aria-label="From" />
+      <div className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto] items-center gap-2 sm:ms-auto sm:flex sm:w-auto">
+        <Input type="date" className="h-8 min-w-0 tabular-nums sm:w-[9.5rem]" value={from} max={to} onChange={(e) => e.target.value && setRange(e.target.value, to)} aria-label="From" />
         <span className="text-sm text-muted-foreground">to</span>
-        <Input type="date" className="h-8 w-[9.5rem] tabular-nums" value={to} min={from} onChange={(e) => e.target.value && setRange(from, e.target.value)} aria-label="To" />
-        <Button size="sm" variant="outline" onClick={() => window.print()}><PrinterIcon />Print</Button>
+        <Input type="date" className="h-8 min-w-0 tabular-nums sm:w-[9.5rem]" value={to} min={from} onChange={(e) => e.target.value && setRange(from, e.target.value)} aria-label="To" />
+        <Button size="sm" variant="outline" onClick={() => window.print()} aria-label="Print"><PrinterIcon /><span className="hidden sm:inline">Print</span></Button>
       </div>
     </div>
   );
