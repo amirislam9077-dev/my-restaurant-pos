@@ -118,7 +118,7 @@ function Site({ count, onLeave, children }) {
           <Link to="/" className="ml-auto flex items-center gap-1.5 font-medium text-foreground hover:underline md:hidden"><LayoutDashboardIcon className="size-3.5" />Admin</Link>
         </div>
       </div>
-      <CustomerHeader name="CFC" sub="Finger lickin' good" count={count} onLogo={() => go('top')} onCart={() => go(count ? 'cart' : 'menu')}>
+      <CustomerHeader name="My Restaurant" sub="Finger lickin' good" count={count} onLogo={() => go('top')} onCart={() => go(count ? 'cart' : 'menu')}>
         <nav className="hidden items-center gap-1 md:flex">
           <Button variant="ghost" onClick={() => go('top')}>Home</Button>
           <Button variant="ghost" onClick={() => go('menu')}>Menu</Button>
@@ -127,7 +127,7 @@ function Site({ count, onLeave, children }) {
         </nav>
       </CustomerHeader>
       <div className="flex-1">{children}</div>
-      <footer className="border-t py-6 text-center text-sm text-muted-foreground">© CFC Pakistan · Finger lickin' good</footer>
+      <footer className="border-t py-6 text-center text-sm text-muted-foreground">© My Restaurant · Finger lickin' good</footer>
     </div>
   );
 }
