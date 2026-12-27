@@ -5,6 +5,7 @@ import {
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
+import { ORDER_TYPES } from '../../orderTypes';
 import { rs, pct, short } from '../../lib/reports';
 import { PageHeading, StatCard } from '../pos/parts.jsx';
 import { EmptyRow, ProfitValue, ReportCard, SalesBars, Share, TypeName } from './ui.jsx';
@@ -14,7 +15,9 @@ import { EmptyRow, ProfitValue, ReportCard, SalesBars, Share, TypeName } from '.
 export default function Dashboard() {
   const { report, from, to } = useOutletContext();
   const navigate = useNavigate();
-  const { summary: s, daily, byType, items, waiters } = report;
+  const { summary: s, daily, items, waiters } = report;
+  // every order type gets a row (0 when it had no paid orders), so Online etc. never disappear
+  const byType = Object.keys(ORDER_TYPES).map(type => report.byType.find(t => t.type === type) || { type, orders: 0, sales: 0 });
   const q = `?from=${from}&to=${to}`;
   const topWaiters = waiters.filter(w => w.orders).slice(0, 5);
 
@@ -53,7 +56,6 @@ export default function Dashboard() {
                   <TableCell><Share value={t.sales} max={s.sales} pct={pct(t.sales, s.sales)} /></TableCell>
                 </TableRow>
               ))}
-              {!byType.length && <EmptyRow cols={4}>No sales in this period</EmptyRow>}
             </TableBody>
           </Table>
         </ReportCard>
