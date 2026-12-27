@@ -31,7 +31,7 @@ export default function ReportsGate({ children }) {
 
   return (
     <AuthPage
-      title="Owner Reports"
+      title="Admin Panel"
       description="Reports kholne ke liye apna email aur password likhein"
       user={email}
       setUser={setEmail}

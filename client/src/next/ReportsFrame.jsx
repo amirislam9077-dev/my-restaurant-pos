@@ -1,9 +1,10 @@
 import { useLocation } from 'react-router-dom';
 import {
   ArrowLeftIcon, ClipboardListIcon, GlobeIcon, LayoutDashboardIcon, PrinterIcon, ReceiptTextIcon,
-  ScaleIcon, TrendingUpIcon, UsersIcon, WalletIcon,
+  ScaleIcon, ShieldCheckIcon, TrendingUpIcon, UsersIcon, WalletIcon,
 } from 'lucide-react';
 
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -25,7 +26,7 @@ const LINKS = [
 export default function ReportsFrame({ from, to, presets, active, setRange, user, onLogout, children }) {
   const { pathname } = useLocation();
   const q = `?from=${from}&to=${to}`;
-  const groups = [{ label: 'Owner Reports', items: LINKS.map(([href, title, icon]) => ({ href, title, icon, end: true, query: q })) }];
+  const groups = [{ label: 'Reports', items: LINKS.map(([href, title, icon]) => ({ href, title, icon, end: true, query: q })) }];
   // new tabs, so the reports stay open (and don't ask for the password again) — as before
   const footer = [
     { href: '/online', title: 'Website', icon: GlobeIcon, external: true },
@@ -52,7 +53,8 @@ export default function ReportsFrame({ from, to, presets, active, setRange, user
   );
 
   return (
-    <Frame sub="Owner Reports" groups={groups} footer={footer} crumbs={[{ title: 'Owner Reports', href: `/admin${q}` }, { title }]} top={top} user={user} onLogout={onLogout} >
+    <Frame sub="Admin Panel" groups={groups} footer={footer} crumbs={[{ title: 'Admin Panel', href: `/admin${q}` }, { title }]} top={top} user={user} onLogout={onLogout}
+      actions={<Badge className="mr-1 gap-1 border-transparent bg-primary px-2.5 py-1 text-primary-foreground"><ShieldCheckIcon className="size-3.5" />Admin</Badge>}>
       <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-6">{children}</div>
     </Frame>
   );
