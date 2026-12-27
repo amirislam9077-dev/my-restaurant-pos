@@ -10,9 +10,11 @@ import { cartToItems } from './MenuPicker';
 //   empty cart, old items shown for reference only, so the new order and its print hold only new items
 
 const EMPTY = { customer_name: '', customer_phone: '', customer_email: '', address: '', note: '' };
-// Walk-in counter customers usually don't give a name
+// Walk-in counter customers usually don't give a name: the box stays empty (so a name can be typed straight away)
+// and a takeaway order saved without one gets this name
 export const CASH_CUSTOMER = 'Cash Customer';
-const emptyForm = (type) => (type === 'takeaway' ? { ...EMPTY, customer_name: CASH_CUSTOMER } : EMPTY);
+const emptyForm = () => EMPTY;
+const defaultName = (type) => (type === 'takeaway' ? CASH_CUSTOMER : '');
 export const NEW_WAITER = '__new__';
 const isPhone = () => window.matchMedia('(max-width: 640px)').matches;
 
@@ -80,7 +82,7 @@ export default function useOrderComposer({ type, tableId, defaultWaiterId, reord
     setReference(o);
     setForm({
       ...emptyForm(type),
-      customer_name: o.customer_name || emptyForm(type).customer_name,
+      customer_name: o.customer_name === CASH_CUSTOMER ? '' : o.customer_name || '',
       customer_phone: o.customer_phone || '',
       customer_email: o.customer_email || '',
       address: o.address || '',
@@ -123,7 +125,7 @@ export default function useOrderComposer({ type, tableId, defaultWaiterId, reord
         waiter_id: isDineIn && waiterId ? Number(waiterId) : undefined,
         from_admin: true,
         ...form,
-        customer_name: form.customer_name.trim() || emptyForm(type).customer_name,
+        customer_name: form.customer_name.trim() || defaultName(type),
         items: cartToItems(cart),
         ...(payNow ? { pay_now: true, paid_amount: paid } : {}),
       });
@@ -173,7 +175,7 @@ export default function useOrderComposer({ type, tableId, defaultWaiterId, reord
 
   const detailsLabel = isDineIn
     ? (waiters.find(w => String(w.id) === waiterId)?.name || 'Waiter')
-    : (form.customer_name.trim() || 'Customer');
+    : (form.customer_name.trim() || defaultName(type) || 'Customer');
 
   return {
     menu, waiters, waiterId, setWaiterId, addingWaiter, setAddingWaiter, newWaiter, setNewWaiter, addWaiter,

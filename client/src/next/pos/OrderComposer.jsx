@@ -121,7 +121,7 @@ export default function OrderComposer({ type, tableId, defaultWaiterId, reorderF
         <Label htmlFor={`${idp}-name`}>Customer{type === 'phone' ? ' *' : ''}</Label>
         <Input
           id={`${idp}-name`}
-          placeholder={type === 'phone' ? 'Customer ka naam' : isDineIn ? 'Naam (optional)' : `Naam (khaali = ${CASH_CUSTOMER})`}
+          placeholder={type === 'phone' ? 'Customer ka naam' : isDineIn ? 'Naam (optional)' : `${CASH_CUSTOMER} (ya naam likhein)`}
           value={form.customer_name}
           onChange={set('customer_name')}
         />
