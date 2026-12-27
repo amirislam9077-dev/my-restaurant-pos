@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router-dom';
 import {
-  BarChart3Icon, ClipboardListIcon, GlobeIcon, PhoneIcon, QrCodeIcon, ReceiptTextIcon, ShoppingBagIcon, UserCogIcon,
+  ClipboardListIcon, GlobeIcon, PhoneIcon, QrCodeIcon, ReceiptTextIcon, ShieldCheckIcon, ShoppingBagIcon, UserCogIcon,
   UsersIcon, UtensilsIcon, WalletIcon, WifiIcon,
 } from 'lucide-react';
 
@@ -47,7 +47,7 @@ export default function PosFrame({ counts, onTodaySale, user, onLogout, error, c
     { label: 'Manage', items: MANAGE.map(([href, title, icon]) => ({ href, title, icon, end: true })) },
   ];
   const footer = [
-    { href: '/admin', title: 'Reports', icon: BarChart3Icon },
+    { href: '/admin', title: 'Admin Page', icon: ShieldCheckIcon },
     { href: '/online', title: 'Website', icon: GlobeIcon, external: true },
   ];
   return (
