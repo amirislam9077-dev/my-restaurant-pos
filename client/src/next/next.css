@@ -3,6 +3,29 @@ body { margin: 0; }
 /* native scrollbars, date pickers and form controls follow Dark mode */
 .dark { color-scheme: dark; }
 
+/* Sidebar on short windows (laptops, a half-height browser): rows get tighter so every link fits
+   without scrolling the sidebar. Tall screens keep Kasirku's normal sizes. */
+@media (min-width: 768px) and (max-height: 820px), (max-width: 767px) and (max-height: 760px) {
+  [data-sidebar=sidebar] [data-sidebar=header], [data-sidebar=sidebar] [data-sidebar=footer] { gap: 4px; padding-top: 6px; padding-bottom: 6px; }
+  [data-sidebar=sidebar] [data-sidebar=content] { gap: 6px; }
+  [data-sidebar=sidebar] [data-sidebar=menu] { gap: 2px; }
+  [data-sidebar=sidebar] [data-sidebar=group-label] { height: 24px; }
+  [data-sidebar=sidebar] [data-sidebar=menu-button][data-size=default] { height: 28px; }
+  [data-sidebar=sidebar] [data-sidebar=menu-button][data-size=lg] { height: 40px; }
+  [data-sidebar=sidebar] [data-sidebar=menu-sub-button] { height: 24px; }
+  [data-sidebar=sidebar] [data-sidebar=menu-sub] { padding-top: 0; padding-bottom: 0; }
+  [data-sidebar=sidebar] [data-sidebar=menu-button][data-size=default] ~ [data-sidebar=menu-badge] { top: 4px; }
+}
+@media (min-width: 768px) and (max-height: 680px), (max-width: 767px) and (max-height: 620px) {
+  [data-sidebar=sidebar] [data-sidebar=content] { gap: 2px; }
+  [data-sidebar=sidebar] [data-sidebar=menu] { gap: 0; }
+  [data-sidebar=sidebar] [data-sidebar=group-label] { height: 20px; }
+  [data-sidebar=sidebar] [data-sidebar=menu-button][data-size=default] { height: 26px; }
+  [data-sidebar=sidebar] [data-sidebar=menu-button][data-size=lg] { height: 36px; }
+  [data-sidebar=sidebar] [data-sidebar=menu-sub-button] { height: 22px; }
+  [data-sidebar=sidebar] [data-sidebar=menu-button][data-size=default] ~ [data-sidebar=menu-badge] { top: 3px; }
+}
+
 /* Print: only the page (no sidebar, no header, no frame); .no-print hides buttons and filters */
 @media print {
   [data-slot=sidebar], [data-slot=sidebar-gap], [data-slot=sidebar-container], .nx-header { display: none !important; }
