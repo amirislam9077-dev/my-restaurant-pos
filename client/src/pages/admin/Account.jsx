@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { api } from '../../api';
 
 // Login email + password for the admin (used for the POS login and to open Reports)
-export default function Account() {
+// Shared with the new design (next/manage/Account.jsx)
+export function useAccount() {
   const [me, setMe] = useState(null);
   const [email, setEmail] = useState('');
   const [currentPassword, setCurrentPassword] = useState('');
@@ -16,7 +17,7 @@ export default function Account() {
   }, []);
 
   const save = async (e) => {
-    e.preventDefault();
+    e?.preventDefault();
     setMsg(''); setError('');
     if (newPassword && newPassword !== confirm) return setError('New passwords do not match');
     try {
@@ -27,6 +28,11 @@ export default function Account() {
       setError(err.message);
     }
   };
+  return { me, email, setEmail, currentPassword, setCurrentPassword, newPassword, setNewPassword, confirm, setConfirm, msg, error, save };
+}
+
+export default function Account() {
+  const { me, email, setEmail, currentPassword, setCurrentPassword, newPassword, setNewPassword, confirm, setConfirm, msg, error, save } = useAccount();
 
   return (
     <form className="panel account-box" onSubmit={save}>

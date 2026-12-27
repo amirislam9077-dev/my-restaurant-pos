@@ -1,7 +1,10 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, auth } from '../../api';
 import { isNewDesign } from '../../next/design.js';
+
+// New design: Kasirku's login page (loaded only when the switch is on)
+const AuthPage = lazy(() => import('../../next/manage/AuthPage.jsx'));
 
 // Owner reports ask for email + password every time they are opened (from the POS or the website).
 // Moving between report pages keeps this mounted, so it only asks again after leaving Reports or a refresh.
@@ -29,9 +32,29 @@ export default function ReportsGate({ children }) {
     }
   };
 
-  // New design: this page is not moved yet, so it keeps its old look inside .legacy-zone
+  if (isNewDesign()) {
+    return (
+      <Suspense fallback={null}>
+        <AuthPage
+          title="Owner Reports"
+          description="Reports kholne ke liye apna email aur password likhein"
+          user={email}
+          setUser={setEmail}
+          password={password}
+          setPassword={setPassword}
+          error={error}
+          busy={busy}
+          onSubmit={submit}
+          button="Open Reports"
+          busyText="Check ho raha hai…"
+          back={auth.token() ? { to: '/', label: 'Back to Orders (POS)' } : undefined}
+        />
+      </Suspense>
+    );
+  }
+
   return (
-    <div className={isNewDesign() ? 'legacy-zone nx-full' : undefined}>
+    <div>
       <header className="topbar"><span className="brand">🍽️ My Restaurant</span></header>
       <main className="container">
         <form className="login-box" onSubmit={submit}>

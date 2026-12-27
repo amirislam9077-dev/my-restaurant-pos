@@ -1,6 +1,6 @@
 # My Restaurant — move to the Kasirku design
 
-Status: **approved by the owner** (27-Dec-2026). Parts 1b and 2 done.
+Status: **approved by the owner** (27-Dec-2026). Parts 1b, 2 and 3 done.
 
 The owner chose (27-Dec-2026) to copy a **ready-made restaurant UI** — the way Amna Collection was made from the
 Khurram Studio app — instead of the Chronicle admin template started in part 1.
@@ -64,7 +64,7 @@ re-skinned** with Kasirku's components; the Chronicle files were removed in part
 |---|---|
 | **1b. Kasirku foundation + frames** | Kasirku theme + Instrument Sans, its `components/ui`, POS and Reports frames re-made from Kasirku's sidebar layout (replacing part 1's Chronicle frame), Dark / Light / System like Kasirku |
 | **2. Taking orders (POS)** | menu cards with photos, cart, checkout panel, payment dialog, Dine-In tables, order cards, Takeaway / Phone / Online, Today Sale. **Done:** new screens in `client/src/next/pos/`; their logic stays in the old files as shared hooks (`useOrderComposer`, `useMenuPicker`, `usePayment`, `useDineIn`, `useOnlineOrders`, `useTodaySale`), so both designs save the same data |
-| **3. Menu manager + Manage pages + login** | products-style menu with photos, categories, waiters, QR, Today, account, login / reports password |
+| **3. Menu manager + Manage pages + login** | products-style menu with photos, categories, waiters, QR, Today, account, login / reports password. **Done:** `client/src/next/manage/`; logic shared through `useMenuManager`, `useWaiters`, `useHistory`, `useAccount`, `useLogin` |
 | **4. Reports** | dashboard cards and Recharts charts, all 7 report pages, expenses form, print kept |
 | **5. Customer pages** | `/online` website and `/table/:id` in Kasirku's customer menu / checkout / order status look, phone first |
 | **6. Clean up** | new design default, switch + old pages + old CSS removed, licence notice, build check, merge to `main` (Render) after the owner's final OK |

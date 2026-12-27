@@ -4,13 +4,18 @@ import { api } from '../../api';
 import { ORDER_TYPES, money, orderCode } from '../../orderTypes';
 
 // Today's closed orders + sales summary
-export default function History() {
-  const [orders, setOrders] = useState([]);
-
-  useEffect(() => { api.orders(true).then(setOrders); }, []);
-
-  const paid = orders.filter(o => o.status === 'paid');
+// Shared with the new design (next/manage/History.jsx)
+export function useHistory() {
+  const [orders, setOrders] = useState(null);
+  useEffect(() => { api.orders(true).then(setOrders).catch(() => setOrders([])); }, []);
+  const list = orders || [];
+  const paid = list.filter(o => o.status === 'paid');
   const total = paid.reduce((s, o) => s + o.total, 0);
+  return { orders, list, paid, total };
+}
+
+export default function History() {
+  const { list: orders, paid, total } = useHistory();
 
   return (
     <>

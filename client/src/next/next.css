@@ -22,4 +22,7 @@ body.new-ui { margin: 0; }
   body.new-ui [data-slot=sidebar], body.new-ui [data-slot=sidebar-gap], body.new-ui [data-slot=sidebar-container], body.new-ui .nx-header { display: none !important; }
   body.new-ui [data-slot=sidebar-wrapper], body.new-ui [data-slot=sidebar-inset] { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; min-height: 0 !important; background: none !important; }
   body.new-ui .legacy-zone.nx-rep { padding: 0; }
+  /* new-design pages: same .no-print marker as the old pages; no page padding on paper */
+  body.new-ui .no-print { display: none !important; }
+  body.new-ui .nx-page-new { padding: 0 !important; }
 }

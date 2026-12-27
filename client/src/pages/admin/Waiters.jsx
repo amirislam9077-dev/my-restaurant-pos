@@ -3,7 +3,8 @@ import { api } from '../../api';
 
 const EMPTY = { name: '', phone: '', active: true };
 
-export default function Waiters() {
+// Shared with the new design (next/manage/Waiters.jsx)
+export function useWaiters() {
   const [waiters, setWaiters] = useState([]);
   const [form, setForm] = useState(EMPTY);
   const [editId, setEditId] = useState(null);
@@ -13,9 +14,11 @@ export default function Waiters() {
   useEffect(() => { load(); }, []);
 
   const set = (k) => (e) => setForm(f => ({ ...f, [k]: k === 'active' ? e.target.checked : e.target.value }));
+  const setField = (k, v) => setForm(f => ({ ...f, [k]: v }));
 
+  // returns true when saved
   const save = async (e) => {
-    e.preventDefault();
+    e?.preventDefault();
     try {
       if (editId) await api.updateWaiter(editId, form);
       else await api.addWaiter(form);
@@ -23,8 +26,10 @@ export default function Waiters() {
       setForm(EMPTY);
       setEditId(null);
       load();
+      return true;
     } catch (err) {
       setMsg(err.message);
+      return false;
     }
   };
 
@@ -35,12 +40,19 @@ export default function Waiters() {
     document.querySelector('.waiter-form')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const remove = async (w) => {
-    if (!confirm(`"${w.name}" ko hatayein?`)) return;
+  // ask = false when the new design already asked in its own dialog
+  const remove = async (w, ask = true) => {
+    if (ask && !confirm(`"${w.name}" ko hatayein?`)) return;
     const r = await api.deleteWaiter(w.id);
     setMsg(r.hidden ? 'Is waiter ke purane orders hain, isliye inactive kar diya' : 'Waiter hata diya');
     load();
   };
+  const startAdd = () => { setEditId(null); setForm(EMPTY); setMsg(''); };
+  return { waiters, form, setForm, editId, setEditId, msg, setMsg, set, setField, save, edit, remove, startAdd };
+}
+
+export default function Waiters() {
+  const { waiters, form, setForm, editId, setEditId, msg, set, save, edit, remove } = useWaiters();
 
   return (
     <div className="two-col">

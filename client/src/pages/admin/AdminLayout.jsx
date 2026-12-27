@@ -11,7 +11,7 @@ const PosFrame = lazy(() => import('../../next/PosFrame.jsx'));
 const NxPaymentDialog = lazy(() => import('../../next/pos/PaymentDialog.jsx'));
 const NxTodaySale = lazy(() => import('../../next/pos/TodaySale.jsx'));
 // POS pages already in the new design (no .legacy-zone around them); the rest keep their old look
-const MOVED = ['/', '/takeaway', '/phone', '/online-orders'];
+const MOVED = ['/', '/takeaway', '/phone', '/online-orders', '/menu', '/waiters', '/qr', '/history', '/account'];
 
 // Setup pages, opened from the header's Manage menu
 const MANAGE = [
