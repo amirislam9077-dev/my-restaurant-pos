@@ -44,7 +44,7 @@ export default function Frame({ sub, groups, footer = [], crumbs = [], actions, 
             <NavUser name={user || 'Admin'} onLogout={onLogout} onOldDesign={() => setNewDesign(false)} />
           </SidebarFooter>
         </Sidebar>
-        <SidebarInset className="min-w-0 overflow-x-hidden">
+        <SidebarInset className="min-w-0 overflow-x-clip">
           <AppSidebarHeader breadcrumbs={crumbs} actions={actions} />
           {top}
           {error && (

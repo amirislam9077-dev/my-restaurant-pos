@@ -155,7 +155,8 @@ export default function OrderComposer({ type, tableId, defaultWaiterId, reorderF
       <div id="composer" className="grid scroll-mt-4 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <MenuGrid menu={menu} cart={cart} setCart={setCart} />
 
-        <div id="cart" className="flex scroll-mt-4 flex-col gap-4 lg:sticky lg:top-4 lg:self-start">
+        {/* Stays in view while the menu scrolls (taller than the screen: scrolls inside) */}
+        <div id="cart" className="flex scroll-mt-4 flex-col gap-4 lg:sticky lg:top-4 lg:max-h-[calc(100svh-2rem)] lg:self-start lg:overflow-y-auto lg:pb-1">
           {c.reference && (
             <Card className="gap-3 border-dashed py-4">
               <CardHeader className="flex flex-row items-center justify-between px-4">
@@ -189,6 +190,8 @@ export default function OrderComposer({ type, tableId, defaultWaiterId, reorderF
             </CardHeader>
             <CardContent className="space-y-3 px-4">
               {!items.length && <p className="py-2 text-center text-sm text-muted-foreground">Menu se items add karein</p>}
+              {/* a long cart scrolls inside, so the total and the buttons below stay on screen */}
+              <div className="-mr-2 space-y-3 overflow-y-auto pr-2 lg:max-h-[min(30svh,16rem)]">
               {items.map((m) => (
                 <div key={m.id} className="flex items-center gap-2">
                   <div className="min-w-0 flex-1">
@@ -203,10 +206,14 @@ export default function OrderComposer({ type, tableId, defaultWaiterId, reorderF
                   <p className="min-w-[4.5rem] text-right text-sm font-semibold tabular-nums">{money(m.price * cart[m.id])}</p>
                 </div>
               ))}
+              </div>
               <div className="flex items-center justify-between border-t pt-3 text-lg font-bold">
                 <span>Total</span>
                 <span className="tabular-nums">{money(cartTotal)}</span>
               </div>
+              {/* save / pay right under the total, so it stays on screen with the cart */}
+              {saveButtons(false)}
+              {message}
             </CardContent>
           </Card>
 
@@ -219,8 +226,6 @@ export default function OrderComposer({ type, tableId, defaultWaiterId, reorderF
             </CardHeader>
             <CardContent className="space-y-4 px-4">
               {details('cart')}
-              {saveButtons(false)}
-              {message}
             </CardContent>
           </Card>
 
