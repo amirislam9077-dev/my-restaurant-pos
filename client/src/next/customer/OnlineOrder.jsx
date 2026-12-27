@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  BikeIcon, CheckCircle2Icon, ChevronLeftIcon, ChevronRightIcon, CreditCardIcon, MailIcon, PhoneIcon, ReceiptTextIcon,
+  BikeIcon, CheckCircle2Icon, LayoutDashboardIcon, ChevronLeftIcon, ChevronRightIcon, CreditCardIcon, MailIcon, PhoneIcon, ReceiptTextIcon,
   ShoppingBagIcon, SmartphoneIcon, StoreIcon, WalletIcon,
 } from 'lucide-react';
 
@@ -113,12 +114,16 @@ function Site({ count, onLeave, children }) {
         <div className="mx-auto flex max-w-7xl flex-wrap gap-x-5 gap-y-1 px-4 py-1.5">
           <span className="flex items-center gap-1.5"><PhoneIcon className="size-3.5" />0317-1111532</span>
           <span className="flex items-center gap-1.5"><MailIcon className="size-3.5" />support@cfcpakistan.com</span>
+          {/* phones: the header has no room, so the Admin link sits in this line */}
+          <Link to="/" className="ml-auto flex items-center gap-1.5 font-medium text-foreground hover:underline md:hidden"><LayoutDashboardIcon className="size-3.5" />Admin</Link>
         </div>
       </div>
       <CustomerHeader name="CFC" sub="Finger lickin' good" count={count} onLogo={() => go('top')} onCart={() => go('cart')}>
         <nav className="hidden items-center gap-1 md:flex">
           <Button variant="ghost" onClick={() => go('top')}>Home</Button>
           <Button variant="ghost" onClick={() => go('menu')}>Menu</Button>
+          {/* restaurant staff: the POS (asks for login if needed); reports are in its sidebar */}
+          <Button variant="ghost" asChild><Link to="/"><LayoutDashboardIcon />Admin</Link></Button>
         </nav>
       </CustomerHeader>
       <div className="flex-1">{children}</div>
