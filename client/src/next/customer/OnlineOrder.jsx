@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import {
   BikeIcon, CheckCircle2Icon, ChevronLeftIcon, ChevronRightIcon, CreditCardIcon, MailIcon, PhoneIcon, ReceiptTextIcon,
   ShoppingBagIcon, SmartphoneIcon, StoreIcon, WalletIcon,
@@ -50,24 +50,37 @@ const Field = ({ id, label, children }) => (
   <div className="grid gap-1.5"><Label htmlFor={id}>{label}</Label>{children}</div>
 );
 
-// Big picture slider at the top (same slides as the old website), Kasirku card look
+// Big picture slider at the top (same slides as the old website), Kasirku card look.
+// Wide screens: text over the darkened picture. Phones: the whole picture (1920 × 900) with the text below it,
+// as on the old website. The pictures cross-fade; the old slide's text goes first, so two texts never overlap.
 function Hero() {
   const [i, setI] = useState(0);
+  const touchX = useRef(null);
   useEffect(() => {
     const t = setTimeout(() => setI((n) => (n + 1) % SLIDES.length), 5000);
     return () => clearTimeout(t);
   }, [i]);
   const go = (d) => setI((n) => (n + d + SLIDES.length) % SLIDES.length);
+  // swipe left / right on phones
+  const onTouchStart = (e) => { touchX.current = e.touches[0].clientX; };
+  const onTouchEnd = (e) => {
+    if (touchX.current == null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+  };
   return (
-    <section id="top" className="relative mx-auto mt-4 h-[340px] max-w-7xl overflow-hidden rounded-xl sm:h-[420px] md:mx-4 xl:mx-auto">
+    <section id="top" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
+      className="relative mx-auto mt-4 grid max-w-7xl overflow-hidden bg-neutral-900 sm:h-[420px] sm:rounded-xl md:mx-4 xl:mx-auto">
       {SLIDES.map((s, n) => (
         <div key={s.tag} aria-hidden={n !== i}
-          className={cn('absolute inset-0 bg-cover bg-center transition-opacity duration-700', n === i ? 'opacity-100' : 'pointer-events-none opacity-0')}
-          style={{ backgroundImage: `url(${s.img})` }}>
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/10" />
-          <div className="relative flex h-full max-w-xl flex-col justify-center gap-3 px-6 text-white sm:px-12">
+          className={cn('relative col-start-1 row-start-1 transition-opacity duration-700 sm:absolute sm:inset-0', n === i ? 'opacity-100' : 'pointer-events-none opacity-0')}>
+          <img src={s.img} alt="" className="block aspect-[1920/900] w-full object-cover sm:absolute sm:inset-0 sm:aspect-auto sm:h-full" />
+          <div className="absolute inset-0 hidden bg-gradient-to-r from-black/85 via-black/55 to-black/10 sm:block" />
+          <div className={cn('relative flex max-w-xl flex-col gap-2.5 px-4 pt-4 pb-12 text-white transition-opacity sm:h-full sm:justify-center sm:gap-3 sm:px-12 sm:pb-0',
+            n === i ? 'opacity-100 delay-300 duration-500' : 'opacity-0 duration-200')}>
             <Badge className="w-fit border-transparent bg-primary text-primary-foreground">{s.tag}</Badge>
-            <h1 className="text-3xl leading-tight font-bold sm:text-5xl">{s.title}<br /><span className="text-white/75">{s.red}</span></h1>
+            <h1 className="text-[1.75rem] leading-tight font-bold sm:text-5xl">{s.title}<br /><span className="text-white/75">{s.red}</span></h1>
             <p className="text-sm text-white/80 sm:text-base">{s.text}</p>
             <div className="flex flex-wrap gap-2 pt-1">
               <Button size="lg" onClick={() => scrollToId('menu')}><ShoppingBagIcon />Order Now</Button>
@@ -76,8 +89,8 @@ function Hero() {
           </div>
         </div>
       ))}
-      <Button size="icon" variant="outline" aria-label="Previous" className="absolute top-1/2 left-3 hidden -translate-y-1/2 rounded-full border-white/30 bg-black/30 text-white hover:bg-black/50 hover:text-white sm:flex" onClick={() => go(-1)}><ChevronLeftIcon /></Button>
-      <Button size="icon" variant="outline" aria-label="Next" className="absolute top-1/2 right-3 hidden -translate-y-1/2 rounded-full border-white/30 bg-black/30 text-white hover:bg-black/50 hover:text-white sm:flex" onClick={() => go(1)}><ChevronRightIcon /></Button>
+      <Button size="icon" variant="outline" aria-label="Previous" className="absolute top-[calc(100vw*900/1920/2)] left-2 size-8 -translate-y-1/2 rounded-full border-white/30 bg-black/40 text-white hover:bg-black/60 hover:text-white sm:top-1/2 sm:left-3 sm:size-9" onClick={() => go(-1)}><ChevronLeftIcon /></Button>
+      <Button size="icon" variant="outline" aria-label="Next" className="absolute top-[calc(100vw*900/1920/2)] right-2 size-8 -translate-y-1/2 rounded-full border-white/30 bg-black/40 text-white hover:bg-black/60 hover:text-white sm:top-1/2 sm:right-3 sm:size-9" onClick={() => go(1)}><ChevronRightIcon /></Button>
       <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
         {SLIDES.map((s, n) => (
           <button key={s.tag} aria-label={`Slide ${n + 1}`} onClick={() => setI(n)}
