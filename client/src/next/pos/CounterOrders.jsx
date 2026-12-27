@@ -3,8 +3,8 @@ import { useLocation, useOutletContext } from 'react-router-dom';
 import { HandPlatterIcon, HourglassIcon } from 'lucide-react';
 
 import { ORDER_TYPES, newestOrderId, paidNotServed } from '../../orderTypes';
-import OrderCard from './OrderCard.jsx';
 import OrderComposer from './OrderComposer.jsx';
+import OrderSummaryList from './OrderSummaryList.jsx';
 import { PageHeading, SectionTitle } from './parts.jsx';
 
 // Takeaway (counter) and Phone orders in the new design; same lists and rules as pages/admin/CounterOrders.jsx
@@ -22,12 +22,9 @@ export default function CounterOrders({ type }) {
   useEffect(() => {
     if (hash === '#serve') document.getElementById('serve')?.scrollIntoView({ behavior: 'smooth' });
   }, [hash, key, toServe.length > 0]);
+  // short summary rows; Detail opens the full order card
   const cards = (l) => (
-    <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
-      {l.map((o) => (
-        <OrderCard key={o.id} order={o} onStatus={setStatus} onReorder={(o2) => setReorderFrom({ ...o2 })} isNew={o.id === newestId} />
-      ))}
-    </div>
+    <OrderSummaryList orders={l} onStatus={setStatus} onReorder={(o2) => setReorderFrom({ ...o2 })} newestId={newestId} />
   );
 
   return (
