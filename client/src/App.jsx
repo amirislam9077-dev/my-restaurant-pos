@@ -35,6 +35,13 @@ const NxQrCodes = lazy(() => import('./next/manage/QrCodes.jsx'));
 const NxHistory = lazy(() => import('./next/manage/History.jsx'));
 const NxAccount = lazy(() => import('./next/manage/Account.jsx'));
 const NxLogin = lazy(() => import('./next/manage/Login.jsx'));
+const NxDashboard = lazy(() => import('./next/reports/Dashboard.jsx'));
+const NxSalesReport = lazy(() => import('./next/reports/SalesReport.jsx'));
+const NxOrdersReport = lazy(() => import('./next/reports/OrdersReport.jsx'));
+const NxScaleReport = lazy(() => import('./next/reports/ScaleReport.jsx'));
+const NxWaiterReport = lazy(() => import('./next/reports/WaiterReport.jsx'));
+const NxExpenses = lazy(() => import('./next/reports/Expenses.jsx'));
+const NxProfitLoss = lazy(() => import('./next/reports/ProfitLoss.jsx'));
 const pick = (oldPage, newPage) => (isNewDesign() ? newPage : oldPage);
 
 // New design: a page not moved yet keeps its old look inside .legacy-zone (MIGRATION_PLAN.md §3)
@@ -96,13 +103,13 @@ export default function App() {
       </Route>
       {/* Owner reports with a left navbar */}
       <Route path="/admin" element={<ReportsGate><ReportsLayout /></ReportsGate>}>
-        <Route index element={<Dashboard />} />
-        <Route path="sales" element={<SalesReport />} />
-        <Route path="orders" element={<OrdersReport />} />
-        <Route path="scale" element={<Scale />} />
-        <Route path="waiters" element={<WaiterReport />} />
-        <Route path="expenses" element={<Expenses />} />
-        <Route path="profit" element={<ProfitLoss />} />
+        <Route index element={pick(<Dashboard />, <NxDashboard />)} />
+        <Route path="sales" element={pick(<SalesReport />, <NxSalesReport />)} />
+        <Route path="orders" element={pick(<OrdersReport />, <NxOrdersReport />)} />
+        <Route path="scale" element={pick(<Scale />, <NxScaleReport />)} />
+        <Route path="waiters" element={pick(<WaiterReport />, <NxWaiterReport />)} />
+        <Route path="expenses" element={pick(<Expenses />, <NxExpenses />)} />
+        <Route path="profit" element={pick(<ProfitLoss />, <NxProfitLoss />)} />
       </Route>
       <Route path="/reports/*" element={<OldReportsRedirect />} />
       <Route path="/report/*" element={<OldReportsRedirect />} />

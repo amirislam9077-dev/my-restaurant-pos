@@ -22,7 +22,8 @@ const LINKS = [
 ];
 
 // The "📅 date range" line stays inside the page (ReportsLayout), so it is still on the printout.
-export default function ReportsFrame({ from, to, presets, active, setRange, user, onLogout, children }) {
+// legacy: the report page is not moved yet (old look inside .legacy-zone)
+export default function ReportsFrame({ from, to, presets, active, setRange, user, onLogout, legacy = true, children }) {
   const { pathname } = useLocation();
   const q = `?from=${from}&to=${to}`;
   const groups = [{ label: 'Owner Reports', items: LINKS.map(([href, title, icon]) => ({ href, title, icon, end: true, query: q })) }];
@@ -52,8 +53,8 @@ export default function ReportsFrame({ from, to, presets, active, setRange, user
   );
 
   return (
-    <Frame sub="Owner Reports" groups={groups} footer={footer} crumbs={[{ title: 'Owner Reports', href: `/admin${q}` }, { title }]} top={top} user={user} onLogout={onLogout} zoneClass="nx-rep">
-      <div className="rep-body">{children}</div>
+    <Frame sub="Owner Reports" groups={groups} footer={footer} crumbs={[{ title: 'Owner Reports', href: `/admin${q}` }, { title }]} top={top} user={user} onLogout={onLogout} zoneClass="nx-rep" legacy={legacy}>
+      {legacy ? <div className="rep-body">{children}</div> : <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-6">{children}</div>}
     </Frame>
   );
 }

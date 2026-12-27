@@ -5,6 +5,7 @@ import { isNewDesign } from '../../next/design.js';
 
 // New design: the Kasirku frame (loaded only when the switch is on)
 const ReportsFrame = lazy(() => import('../../next/ReportsFrame.jsx'));
+const NxReportBody = lazy(() => import('../../next/reports/ReportBody.jsx'));
 
 const ymd = (d) => d.toLocaleDateString('en-CA'); // YYYY-MM-DD, local time
 const shift = (days) => { const d = new Date(); d.setDate(d.getDate() + days); return ymd(d); };
@@ -83,11 +84,15 @@ export default function ReportsLayout() {
     </>
   );
 
-  // New design: sidebar + date bar from the Kasirku frame, the report page itself unchanged
+  // New design: sidebar + date bar from the Kasirku frame; the range line, empty hint and report pages in Kasirku's look
   if (isNewDesign()) return (
     <Suspense fallback={null}>
-      <ReportsFrame from={from} to={to} presets={PRESETS} active={active} setRange={setRange} user={auth.user()} onLogout={logout}>
-        {body}
+      <ReportsFrame from={from} to={to} presets={PRESETS} active={active} setRange={setRange} user={auth.user()} onLogout={logout} legacy={false}>
+        <NxReportBody from={from} to={to} report={report} error={error} presets={PRESETS} setRange={setRange}>
+          <Suspense fallback={null}>
+            {report && <Outlet context={{ report, from, to, reload: load }} />}
+          </Suspense>
+        </NxReportBody>
       </ReportsFrame>
     </Suspense>
   );

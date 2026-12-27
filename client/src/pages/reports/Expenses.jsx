@@ -3,11 +3,12 @@ import { useOutletContext } from 'react-router-dom';
 import { api } from '../../api';
 import { Kpi, Share, rs, short, pct } from './shared';
 
-const CATEGORIES = ['Groceries', 'Salary', 'Rent', 'Electricity / Gas / Water', 'Maintenance', 'Packing', 'Other'];
+export const CATEGORIES = ['Groceries', 'Salary', 'Rent', 'Electricity / Gas / Water', 'Maintenance', 'Packing', 'Other'];
 const today = () => new Date().toLocaleDateString('en-CA');
 const EMPTY = { expense_date: today(), category: '', description: '', amount: '' };
 
-export default function Expenses() {
+// Shared with the new design (next/reports/Expenses.jsx)
+export function useExpenses() {
   const { report, from, to, reload } = useOutletContext();
   const [list, setList] = useState([]);
   const [form, setForm] = useState(EMPTY);
@@ -18,9 +19,11 @@ export default function Expenses() {
   useEffect(() => { load(); }, [from, to]);
 
   const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
+  const setField = (k, v) => setForm(f => ({ ...f, [k]: v }));
 
+  // returns true when saved
   const save = async (e) => {
-    e.preventDefault();
+    e?.preventDefault();
     try {
       if (editId) await api.updateExpense(editId, form);
       else await api.addExpense(form);
@@ -29,8 +32,10 @@ export default function Expenses() {
       setEditId(null);
       load();
       reload();
+      return true;
     } catch (err) {
       setMsg(err.message);
+      return false;
     }
   };
 
@@ -41,8 +46,9 @@ export default function Expenses() {
     document.querySelector('.exp-form')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const remove = async (x) => {
-    if (!confirm(`${x.category} · ${rs(x.amount)} delete this expense?`)) return;
+  // ask = false when the new design already asked in its own dialog
+  const remove = async (x, ask = true) => {
+    if (ask && !confirm(`${x.category} · ${rs(x.amount)} delete this expense?`)) return;
     await api.deleteExpense(x.id);
     load();
     reload();
@@ -50,6 +56,12 @@ export default function Expenses() {
 
   const total = report.summary.expenses;
   const cats = report.expenseByCategory;
+  const cancelEdit = () => { setEditId(null); setForm(EMPTY); setMsg(''); };
+  return { report, list, form, setForm, editId, setEditId, msg, setMsg, set, setField, save, edit, remove, total, cats, cancelEdit };
+}
+
+export default function Expenses() {
+  const { report, list, form, setForm, editId, setEditId, msg, set, save, edit, remove, total, cats } = useExpenses();
 
   return (
     <>

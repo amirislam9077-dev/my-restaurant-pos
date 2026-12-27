@@ -9,7 +9,8 @@ const TYPES = [['', 'All'], ...Object.entries(ORDER_TYPES).map(([k, t]) => [k, `
 const time = (d) => new Date(d).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
 // Detail of one order type (Dine-In, Takeaway...): KPIs, daily chart, top items, every paid order
-export default function OrdersReport() {
+// Data shared with the new design (next/reports/OrdersReport.jsx)
+export function useOrdersReport() {
   const { report, from, to } = useOutletContext();
   const [params, setParams] = useSearchParams();
   const type = params.get('type') || '';
@@ -57,6 +58,11 @@ export default function OrdersReport() {
   const showWaiter = !type || type === 'dine_in';
   const cols = 6 + (type ? 0 : 1) + (showWaiter ? 1 : 0);
   const label = type ? `${ORDER_TYPES[type].icon} ${ORDER_TYPES[type].label}` : 'All orders';
+  return { report, type, data, error, open, setOpen, trends, pending, pickType, orders, sales, itemsSold, daily, byType, items, showWaiter, cols, label };
+}
+
+export default function OrdersReport() {
+  const { report, type, data, error, open, setOpen, trends, pending, pickType, orders, sales, itemsSold, daily, byType, items, showWaiter, cols, label } = useOrdersReport();
 
   return (
     <>

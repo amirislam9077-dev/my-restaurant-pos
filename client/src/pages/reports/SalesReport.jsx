@@ -3,12 +3,11 @@ import BarChart from '../../components/BarChart';
 import { ORDER_TYPES } from '../../orderTypes';
 import { COLORS, Kpi, Share, rs, short, pct } from './shared';
 
-const hourLabel = (h) => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
+export const hourLabel = (h) => `${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}`;
 
-export default function SalesReport() {
-  const { report, from, to } = useOutletContext();
-  const navigate = useNavigate();
-  const { summary: s, daily, byType, items, byHour } = report;
+// Item, category and hour figures, shared with the new design (next/reports/SalesReport.jsx)
+export function salesBreakdown(report) {
+  const { items, byHour } = report;
   const maxItem = Math.max(0, ...items.map(i => i.revenue));
   const categories = Object.values(items.reduce((acc, i) => {
     acc[i.category] = acc[i.category] || { category: i.category, qty: 0, revenue: 0 };
@@ -18,6 +17,14 @@ export default function SalesReport() {
   }, {})).sort((a, b) => b.revenue - a.revenue);
   const hours = Array.from({ length: 24 }, (_, h) => byHour.find(x => x.hour === h) || { hour: h, orders: 0, sales: 0 })
     .filter(h => h.hour >= Math.min(...byHour.map(x => x.hour), 12) && h.hour <= Math.max(...byHour.map(x => x.hour), 12));
+  return { maxItem, categories, hours };
+}
+
+export default function SalesReport() {
+  const { report, from, to } = useOutletContext();
+  const navigate = useNavigate();
+  const { summary: s, daily, byType, items, byHour } = report;
+  const { maxItem, categories, hours } = salesBreakdown(report);
 
   return (
     <>
